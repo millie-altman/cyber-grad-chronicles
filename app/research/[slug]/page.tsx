@@ -6,6 +6,7 @@ import LocalBanner from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 
 import { getResearchArticles } from "../articleData";
+import ResearchArticleIcon from "../ResearchArticleIcon";
 import ResearchMarkdown from "../ResearchMarkdown";
 import "../research.css";
 
@@ -73,7 +74,8 @@ export default async function ResearchArticlePage({ params }: Props) {
             ← Back to Intelligence Library
           </Link>
 
-          <p className="eyebrow">
+          <p className="eyebrow research-article-category">
+            {!article.image && <ResearchArticleIcon category={article.category} size={18} />}
             {article.category}
             {article.type && ` • ${article.type}`}
           </p>

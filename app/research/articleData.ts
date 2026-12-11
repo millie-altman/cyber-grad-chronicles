@@ -78,6 +78,9 @@ function readArticle(filename: string) {
   if (bookStyle && bookStyle !== "standard" && bookStyle !== "distinguished") {
     throw new Error(`Research article ${filename}: bookStyle must be standard or distinguished.`);
   }
+  if (metadata.bookmark !== undefined && typeof metadata.bookmark !== "boolean") {
+    throw new Error(`Research article ${filename}: bookmark must be a boolean.`);
+  }
   if (image && !/^(?:\/(?!\/)|https:\/\/)[^\s"'()\\]+$/.test(image)) {
     throw new Error(`Research article ${filename}: image must be a site path or HTTPS URL.`);
   }
@@ -101,6 +104,7 @@ function readArticle(filename: string) {
     publishedAt: field("publishedAt"),
     spineTitle: field("spineTitle"),
     bookStyle: bookStyle as ResearchBookStyle | undefined,
+    bookmark: metadata.bookmark === true,
     note: field("note"),
     quickStart: [...new Set([...list("quickStart"), ...list("tags")])],
     keywords: list("keywords"),

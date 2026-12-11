@@ -32,12 +32,13 @@ export function searchItems<T extends SearchItem>(items: T[], query: string, cat
 }
 
 export default function LibrarySearch<T extends SearchItem>({
-  items, label, noun, hint, children, anchor, viewControls, renderCollection,
+  items, label, noun, hint, children, anchor, viewControls, renderCollection, compact = false,
 }: {
   items: T[];
   label: string;
   noun: "lessons" | "articles";
-  hint: string;
+  hint?: string;
+  compact?: boolean;
   children?: ReactNode;
   anchor: string;
   viewControls?: ReactNode;
@@ -65,12 +66,12 @@ export default function LibrarySearch<T extends SearchItem>({
 
   return (
     <>
-      <section id={anchor} className={styles.search} aria-labelledby={id + "-heading"}>
+      <section id={anchor} className={styles.search} data-compact={compact || undefined} aria-labelledby={id + "-heading"}>
         <div className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>{noun === "lessons" ? "Find your next lesson" : "Explore the library"}</p>
+            {!compact && <p className={styles.eyebrow}>{noun === "lessons" ? "Find your next lesson" : "Explore the library"}</p>}
             <h2 id={id + "-heading"} className={styles.title}>{label}</h2>
-            <p id={id + "-hint"} className={styles.hint}>{hint}</p>
+            {hint && <p id={id + "-hint"} className={styles.hint}>{hint}</p>}
           </div>
           <span className={styles.total}>{items.length} {noun}</span>
         </div>
@@ -85,13 +86,13 @@ export default function LibrarySearch<T extends SearchItem>({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={(event) => { if (event.key === "Escape") reset(); }}
-                aria-describedby={id + "-hint"}
+                aria-describedby={hint ? id + "-hint" : undefined}
                 aria-controls={id + "-results"}
                 placeholder={noun === "lessons" ? "Phishing, cloud, passwords..." : "Ransomware, agentic AI, career..."}
               />
             </div>
             <div>
-              <label htmlFor={id + "-category"}>{noun === "lessons" ? "Module" : "Category"}</label>
+              <label htmlFor={id + "-category"}>{compact ? "Filter by category" : noun === "lessons" ? "Module" : "Category"}</label>
               <select id={id + "-category"} value={category} onChange={(event) => setCategory(event.target.value)} aria-controls={id + "-results"}>
                 <option value="">All {noun === "lessons" ? "modules" : "categories"}</option>
                 {categories.map((name) => (
@@ -102,22 +103,24 @@ export default function LibrarySearch<T extends SearchItem>({
             <button type="button" onClick={reset} disabled={!query && !category}>Reset filters</button>
           </div>
         </form>
-        {viewControls}
-        <div className={styles.summary}>
-          <p role="status" aria-atomic="true">
-            {active
-              ? `${results.length} ${results.length === 1 ? singular : noun} found${category ? " in " + category : ""}.`
-              : "Choose a topic, search, or browse the collection below."}
-          </p>
-          {active && results.length > 1 && (
-            <label className={styles.sort}>
-              Sort
-              <select value={sort} onChange={(event) => setSort(event.target.value)}>
-                <option value="relevance">Best match</option>
-                <option value="title">Title A-Z</option>
-              </select>
-            </label>
-          )}
+        <div className={compact ? styles.toolbar : undefined}>
+          {viewControls}
+          <div className={styles.summary} data-active={active || undefined}>
+            <p role="status" aria-atomic="true">
+              {active
+                ? `${results.length} ${results.length === 1 ? singular : noun} found${category ? " in " + category : ""}.`
+                : compact ? "" : "Choose a topic, search, or browse the collection below."}
+            </p>
+            {active && results.length > 1 && (
+              <label className={styles.sort}>
+                Sort
+                <select value={sort} onChange={(event) => setSort(event.target.value)}>
+                  <option value="relevance">Best match</option>
+                  <option value="title">Title A-Z</option>
+                </select>
+              </label>
+            )}
+          </div>
         </div>
         <div id={id + "-results"}>
           {active && results.length === 0 && (

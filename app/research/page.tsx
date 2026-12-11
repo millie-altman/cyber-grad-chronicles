@@ -29,7 +29,8 @@ export default function ResearchPage() {
     publishedAt: article.publishedAt,
     featured: featured.has(article.slug),
     spineTitle: article.spineTitle,
-    bookStyle: article.bookStyle ?? (/threat\s*lens/i.test(article.title) ? "distinguished" : undefined),
+    bookStyle: article.bookStyle ?? (featured.has(article.slug) ? "distinguished" : undefined),
+    bookmark: article.bookmark,
     tags: article.quickStart,
     keywords: [
       article.originalTitle, article.fileId, article.type, article.difficulty,
@@ -42,48 +43,11 @@ export default function ResearchPage() {
       <Navbar />
 
       <main className="research-page intelligence-library">
-        {/* HERO */}
         <section className="research-hero">
           <div className="research-overlay" />
 
           <div className="research-hero-copy">
-            <p className="research-eyebrow">
-              Threat Intelligence • Research • Learning in Public
-            </p>
-
-            <h1>
-              Intelligence <span>Library</span>
-            </h1>
-
-            <div className="research-title-line" />
-
-            <p>
-              A curated archive of threat briefs, actor profiles, malware case
-              studies, AI security research, lab notes, career field notes, personal reflections, and cyber awareness
-              resources built through documented practice.
-            </p>
-
-
-            <div className="research-stats" aria-label="Library overview">
-              <span>{researchArticles.length} articles</span>
-              <span>{researchCategories.length} topics</span>
-              <span>Research, projects, and practical guides</span>
-            </div>
-
-            <div className="research-buttons">
-              <Link href="#research-library" className="research-btn primary">
-                Find an article
-              </Link>
-
-              {researchArticles.some(({ slug }) => slug === "get-to-know-me") && (
-                <Link
-                  href="/research/get-to-know-me"
-                  className="research-btn secondary"
-                >
-                  Start With My Story
-                </Link>
-              )}
-            </div>
+            <h1>The Research <span>Library</span></h1>
           </div>
         </section>
 
@@ -106,6 +70,11 @@ export default function ResearchPage() {
             </p>
 
             <div className="research-buttons">
+              {researchArticles.some(({ slug }) => slug === "get-to-know-me") && (
+                <Link href="/research/get-to-know-me" className="research-btn secondary">
+                  Start With My Story
+                </Link>
+              )}
               <Link href="/journey" className="research-btn primary">
                 Read the Journey
               </Link>

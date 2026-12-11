@@ -2,15 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import LibrarySearch, { type SearchItem } from "../components/ui/LibrarySearch";
-import type { ResearchBookStyle } from "./articleData";
+import type { ResearchBookStyle, ResearchCategory } from "./articleData";
 import { researchCategories } from "./categories";
+import ResearchArticleIcon from "./ResearchArticleIcon";
 import styles from "./research-library.module.css";
 
 export type ResearchBook = SearchItem & {
+  category: ResearchCategory;
   spineTitle?: string;
   bookStyle?: ResearchBookStyle;
+  bookmark: boolean;
   featured: boolean;
   image?: string;
   publishedAt?: string;
@@ -20,42 +23,75 @@ export type ResearchBook = SearchItem & {
   github?: string;
 };
 
+type LibraryView = "bookshelf" | "catalog";
+
+const viewStorageKey = "cgc-research-view";
+
+function readSavedView(): LibraryView {
+  try {
+    return localStorage.getItem(viewStorageKey) === "catalog" ? "catalog" : "bookshelf";
+  } catch {
+    return "bookshelf";
+  }
+}
+
+function subscribeToSavedView(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
+}
+
+function defaultView(): LibraryView {
+  return "bookshelf";
+}
+
 function ViewControls({ view, onChange }: {
-  view: "bookshelf" | "catalog";
-  onChange: (view: "bookshelf" | "catalog") => void;
+  view: LibraryView;
+  onChange: (view: LibraryView) => void;
 }) {
   return (
     <div className={styles.views} role="group" aria-label="Library view">
       <button type="button" aria-pressed={view === "bookshelf"} onClick={() => onChange("bookshelf")}>
-        Bookshelf View
+        Bookshelf
       </button>
       <button type="button" aria-pressed={view === "catalog"} onClick={() => onChange("catalog")}>
-        Catalog View
+        Catalog
       </button>
     </div>
   );
 }
 
 function Book({ book, onOpen }: { book: ResearchBook; onOpen: () => void }) {
+  const [titleDismissed, setTitleDismissed] = useState(false);
   const spine = book.spineTitle ?? book.title;
-  const visibleTitle = spine.length > 60 ? spine.slice(0, 59).replace(/\s+\S*$/, "") + "…" : spine;
   return (
-    <button
-      type="button"
-      className={styles.book}
-      data-featured={book.featured || undefined}
-      data-edition={book.bookStyle}
-      aria-label={book.featured ? `${book.title} (featured)` : book.title}
-      aria-haspopup="dialog"
-      title={book.title}
-      onClick={onOpen}
-    >
-      {book.featured && book.image && (
-        <Image src={book.image} alt="" width={156} height={94} unoptimized={!book.image.startsWith("/")} />
-      )}
-      <span className={styles.spineTitle}>{book.featured ? book.title : visibleTitle}</span>
-      {book.featured && <span className={styles.featuredLabel}>Featured</span>}
-    </button>
+    <>
+      <button
+        type="button"
+        className={styles.book}
+        data-featured={book.featured || undefined}
+        data-icon={!book.image || undefined}
+        data-edition={book.bookStyle}
+        aria-label={`${book.title}${book.featured ? " (featured)" : ""}${book.bookmark ? " (recently published)" : ""}`}
+        aria-haspopup="dialog"
+        onPointerEnter={() => setTitleDismissed(false)}
+        onFocus={() => setTitleDismissed(false)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setTitleDismissed(true);
+        }}
+        onClick={onOpen}
+      >
+        {book.bookmark && <span className={styles.bookmark} aria-hidden="true" />}
+        {book.featured && book.image && (
+          <Image src={book.image} alt="" width={156} height={94} unoptimized={!book.image.startsWith("/")} />
+        )}
+        {!book.image && <ResearchArticleIcon category={book.category} className={styles.articleIcon} size={16} />}
+        <span className={styles.spineTitle}>{book.featured ? book.title : spine}</span>
+        {book.featured && <span className={styles.featuredLabel}>Featured</span>}
+      </button>
+      <span className={styles.fullTitle} data-dismissed={titleDismissed || undefined} aria-hidden="true">
+        {book.title}
+      </span>
+    </>
   );
 }
 
@@ -66,7 +102,7 @@ function Shelf({ category, books, onOpen, catalog }: {
   catalog: boolean;
 }) {
   return (
-    <section className={styles.shelf} id={category.id} aria-labelledby={category.id + "-title"}>
+    <section className={styles.shelf} id={category.id} tabIndex={-1} aria-labelledby={category.id + "-title"}>
       <header className={styles.shelfHeading}>
         <h3 id={category.id + "-title"}>{category.label}</h3>
         {books.length > 0 && <span>{books.length} {books.length === 1 ? "book" : "books"}</span>}
@@ -78,6 +114,7 @@ function Shelf({ category, books, onOpen, catalog }: {
               {catalog ? (
                 <article className={styles.catalogEntry}>
                   {book.featured && <span className={styles.featuredLabel}>Featured</span>}
+                  {!book.image && <ResearchArticleIcon category={book.category} className={styles.articleIcon} />}
                   <h4><Link href={book.href} prefetch={false}>{book.title}</Link></h4>
                   <p>{book.description}</p>
                   <button type="button" aria-haspopup="dialog" aria-label={`Preview ${book.title}`} onClick={() => onOpen(book)}>
@@ -99,7 +136,9 @@ function ArticlePreview({ book }: { book: ResearchBook }) {
       {book.image ? (
         <Image className={styles.previewCover} src={book.image} alt="" width={720} height={390} sizes="(max-width: 720px) 100vw, 688px" unoptimized={!book.image.startsWith("/")} />
       ) : (
-        <div className={styles.previewPlaceholder} aria-hidden="true">{book.category}</div>
+        <div className={styles.previewPlaceholder}>
+          <ResearchArticleIcon category={book.category} size={44} />
+        </div>
       )}
       <div className={styles.previewContent}>
         <p className={styles.previewType}>{book.category} · {book.type}</p>
@@ -126,7 +165,9 @@ const shelves = [
 ] satisfies typeof researchCategories;
 
 export default function ResearchLibrary({ books }: { books: ResearchBook[] }) {
-  const [view, setView] = useState<"bookshelf" | "catalog">("bookshelf");
+  const savedView = useSyncExternalStore(subscribeToSavedView, readSavedView, defaultView);
+  const [selectedView, setSelectedView] = useState<LibraryView>();
+  const view = selectedView ?? savedView;
   const [selected, setSelected] = useState<ResearchBook>();
   const dialog = useRef<HTMLDialogElement>(null);
   const previewTitle = useId();
@@ -135,15 +176,24 @@ export default function ResearchLibrary({ books }: { books: ResearchBook[] }) {
     if (selected && dialog.current && !dialog.current.open) dialog.current.showModal();
   }, [selected]);
 
+  function changeView(nextView: LibraryView) {
+    setSelectedView(nextView);
+    try {
+      localStorage.setItem(viewStorageKey, nextView);
+    } catch {
+      // The view still changes when storage is unavailable.
+    }
+  }
+
   return (
     <div className={styles.library}>
       <LibrarySearch
         anchor="research-library"
-        label="Explore the Research Lab"
+        label="Find articles"
         noun="articles"
-        hint="Search by keyword or choose a category, then open an article preview."
+        compact
         items={books}
-        viewControls={<ViewControls view={view} onChange={setView} />}
+        viewControls={<ViewControls view={view} onChange={changeView} />}
         renderCollection={(results) => {
           const showingCollection = results.length === books.length;
           const visibleShelves = shelves.filter(({ label }) =>
@@ -151,8 +201,11 @@ export default function ResearchLibrary({ books }: { books: ResearchBook[] }) {
           );
           return (
             <div className={styles.collection}>
-              <nav className={styles.index} aria-label="Research categories">
-                {visibleShelves.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
+              <nav className={styles.index} aria-label="Jump to collection">
+                <span>Jump to collection</span>
+                <div className={styles.indexLinks}>
+                  {visibleShelves.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
+                </div>
               </nav>
               {visibleShelves.map((category) => (
                 <Shelf
