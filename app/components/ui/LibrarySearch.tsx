@@ -13,7 +13,7 @@ export type SearchItem = {
   meta?: string;
 };
 
-export function searchItems(items: SearchItem[], query: string, category = "") {
+export function searchItems<T extends SearchItem>(items: T[], query: string, category = "") {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return items
     .filter((item) => {
@@ -31,15 +31,17 @@ export function searchItems(items: SearchItem[], query: string, category = "") {
     .map(({ item }) => item);
 }
 
-export default function LibrarySearch({
-  items, label, noun, hint, children, anchor,
+export default function LibrarySearch<T extends SearchItem>({
+  items, label, noun, hint, children, anchor, viewControls, renderCollection,
 }: {
-  items: SearchItem[];
+  items: T[];
   label: string;
   noun: "lessons" | "articles";
   hint: string;
   children?: ReactNode;
   anchor: string;
+  viewControls?: ReactNode;
+  renderCollection?: (results: T[]) => ReactNode;
 }) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -100,6 +102,7 @@ export default function LibrarySearch({
             <button type="button" onClick={reset} disabled={!query && !category}>Reset filters</button>
           </div>
         </form>
+        {viewControls}
         <div className={styles.summary}>
           <p role="status" aria-atomic="true">
             {active
@@ -124,7 +127,8 @@ export default function LibrarySearch({
               <button type="button" onClick={reset}>Show the full collection</button>
             </div>
           )}
-          {active && results.length > 0 && (
+          {renderCollection && (!active || results.length > 0) && renderCollection(results)}
+          {!renderCollection && active && results.length > 0 && (
             <ul className={styles.results}>
               {results.map((item) => (
                 <li key={item.href}>

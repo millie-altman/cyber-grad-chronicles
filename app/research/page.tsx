@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import LibrarySearch from "../components/ui/LibrarySearch";
+import ResearchLibrary, { type ResearchBook } from "./ResearchLibrary";
 import Link from "next/link";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
-import { getResearchArticles, type ResearchArticle } from "./articleData";
+import { getResearchArticles } from "./articleData";
 import { researchCategories, featuredResearchSlugs } from "./categories";
 import "./research.css";
 
@@ -11,69 +11,32 @@ export const metadata: Metadata = {
   alternates: { canonical: "/research" },
 };
 
-function FeaturedResearchCard({
-  article,
-}: {
-  article: ResearchArticle;
-}) {
-  return (
-    <article className="featured-research-card card">
-      {article.image ? (
-        <div
-          className="featured-research-image"
-          style={{ backgroundImage: `url(${article.image})` }}
-        />
-      ) : (
-        <div className="featured-research-image placeholder-image">
-          <span>{article.type}</span>
-        </div>
-      )}
-
-      <div className="featured-research-content">
-        <div className="featured-research-meta">
-          {article.fileId && <span>{article.fileId}</span>}
-          <span>{article.type}</span>
-          {article.difficulty && <span>{article.difficulty}</span>}
-        </div>
-
-        <p className="research-eyebrow">Featured File</p>
-
-        <h3>{article.title}</h3>
-
-        <p>{article.description}</p>
-
-        <div className="library-card-tags">
-          {article.quickStart.slice(0, 4).map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
-
-        <div className="featured-research-actions">
-          <Link
-            href={`/research/${article.slug}`}
-            className="research-btn primary"
-          >
-            Open File
-          </Link>
-
-          {article.github && (
-            <a
-              href={article.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="research-btn secondary"
-            >
-              View GitHub
-            </a>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
-
 export default function ResearchPage() {
   const researchArticles = getResearchArticles();
+  const featured = new Set(researchCategories.map(({ label }) =>
+    researchArticles.find((article) => article.category === label && article.slug === featuredResearchSlugs[label])?.slug
+    ?? researchArticles.find((article) => article.category === label)?.slug
+  ));
+  const books = researchArticles.map<ResearchBook>((article) => ({
+    href: `/research/${article.slug}`,
+    title: article.title,
+    description: article.description,
+    category: article.category,
+    type: article.type,
+    image: article.image,
+    github: article.github,
+    lastUpdated: article.lastUpdated,
+    publishedAt: article.publishedAt,
+    featured: featured.has(article.slug),
+    spineTitle: article.spineTitle,
+    bookStyle: article.bookStyle ?? (/threat\s*lens/i.test(article.title) ? "distinguished" : undefined),
+    tags: article.quickStart,
+    keywords: [
+      article.originalTitle, article.fileId, article.type, article.difficulty,
+      ...article.quickStart, ...article.keywords, ...article.keyTakeaways, article.body,
+    ].join(" "),
+  }));
+  books.sort((a, b) => Number(b.featured) - Number(a.featured));
   return (
     <>
       <Navbar />
@@ -112,74 +75,19 @@ export default function ResearchPage() {
                 Find an article
               </Link>
 
-              <Link
-                href="/research/get-to-know-me"
-                className="research-btn secondary"
-              >
-                Start With My Story
-              </Link>
+              {researchArticles.some(({ slug }) => slug === "get-to-know-me") && (
+                <Link
+                  href="/research/get-to-know-me"
+                  className="research-btn secondary"
+                >
+                  Start With My Story
+                </Link>
+              )}
             </div>
           </div>
         </section>
 
-        <LibrarySearch
-          anchor="research-library"
-          label="Search Research articles"
-          noun="articles"
-          hint="Find more articles by keyword, or choose a category to see all its articles."
-          items={researchArticles.map((article) => ({
-            href: `/research/${article.slug}`,
-            title: article.title,
-            description: article.description,
-            category: article.category,
-            meta: [article.difficulty, article.lastUpdated && "Updated " + article.lastUpdated]
-              .filter(Boolean).join(" \u00b7 "),
-            keywords: [
-              article.originalTitle ?? "", article.fileId, article.type,
-              article.difficulty, ...article.quickStart, ...article.keywords,
-              ...article.keyTakeaways, article.body,
-            ].join(" "),
-          }))}
-        >
-        {/* CATEGORY NAVIGATION */}
-        <nav className="research-jump-strip" aria-label="Research categories">
-          {researchCategories.map((category) => (
-            <a href={`#${category.id}`} key={category.id}>
-              {category.eyebrow}
-            </a>
-          ))}
-        </nav>
-
-        {/* LIBRARY SECTIONS */}
-        {researchCategories.map((category) => {
-          const categoryFeaturedArticle = researchArticles.find(
-            (article) =>
-              article.category === category.label &&
-              article.slug === featuredResearchSlugs[category.label]
-          ) ?? researchArticles.find((article) => article.category === category.label);
-
-          if (!categoryFeaturedArticle) return null;
-
-          return (
-            <section
-              className="research-section"
-              id={category.id}
-              key={category.id}
-            >
-              <div className="research-section-header">
-                <p className="research-eyebrow">{category.eyebrow}</p>
-
-                <h2>{category.title}</h2>
-
-                <p>{category.description}</p>
-              </div>
-
-              <FeaturedResearchCard article={categoryFeaturedArticle} />
-            </section>
-          );
-        })}
-
-        </LibrarySearch>
+        <ResearchLibrary books={books} />
 
         {/* CLOSING CALLOUT */}
         <section className="research-callout">

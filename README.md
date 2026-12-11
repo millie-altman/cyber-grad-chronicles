@@ -48,11 +48,24 @@ Paste your article here.
 ```
 
 Only `title`, `description`, and `category` are required in the front matter.
-Use one of the existing library categories. `tags` appear on article cards.
+Use one of the existing library categories. `tags` appear in article previews.
 `keywords` can contain aliases, acronyms, or other search terms. Search also
 matches the article text and works alongside the category filter. Optional
 fields include `lastUpdated`, `image`, `github`, `keyTakeaways`, and `related`
 (a list of article slugs). See `app/research/threat-intelligence/apt29.md` for a full example.
+
+The same file creates a book on its category shelf and an entry in Catalog View.
+Add `spineTitle: "Short title"` for a shorter spine label while keeping the full
+title in the preview, catalog, search, and article. Set `bookStyle: distinguished`
+for a gold-trimmed binding, or `bookStyle: standard` for the regular binding.
+Titles containing ThreatLens or Threat Lens use the distinguished binding by
+default. Set `publishedAt: "YYYY-MM-DD"` to show a publication date in the
+preview. `lastUpdated` is displayed separately when present.
+
+Keep work off the public site with `draft: true`, `published: false`,
+`restricted: true`, or `visibility: private` (also accepts `restricted`).
+These articles are excluded from both library views, search, direct article
+routes, and the sitemap. Keep confidential material outside a public repository.
 
 If a Threat Lens export has existing front matter, merge the fields into that
 block. For images hosted on this site, place the files in `public/` and write

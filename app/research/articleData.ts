@@ -12,6 +12,8 @@ export type ResearchCategory =
   | "Career Journal"
   | "Community Awareness";
 
+export type ResearchBookStyle = "standard" | "distinguished";
+
 const categories = new Set<ResearchCategory>([
   "Featured",
   ...researchCategories.map(({ label }) => label),
@@ -32,6 +34,19 @@ function readArticle(filename: string) {
     throw new Error(`Research article ${filename} needs a YAML metadata mapping.`);
   }
   const metadata = data as Record<string, unknown>;
+
+  for (const name of ["draft", "published", "restricted"]) {
+    if (metadata[name] !== undefined && typeof metadata[name] !== "boolean") {
+      throw new Error(`Research article ${filename}: ${name} must be a boolean.`);
+    }
+  }
+  const visibility = metadata.visibility === undefined ? "public" : metadata.visibility;
+  if (!["public", "private", "restricted"].some((value) => value === visibility)) {
+    throw new Error(`Research article ${filename}: invalid visibility.`);
+  }
+  if (metadata.draft || metadata.published === false || metadata.restricted || visibility !== "public") {
+    return null;
+  }
 
   function field(name: string) {
     const value = metadata[name];
@@ -59,6 +74,10 @@ function readArticle(filename: string) {
 
   const image = field("image");
   const github = field("github");
+  const bookStyle = field("bookStyle");
+  if (bookStyle && bookStyle !== "standard" && bookStyle !== "distinguished") {
+    throw new Error(`Research article ${filename}: bookStyle must be standard or distinguished.`);
+  }
   if (image && !/^(?:\/(?!\/)|https:\/\/)[^\s"'()\\]+$/.test(image)) {
     throw new Error(`Research article ${filename}: image must be a site path or HTTPS URL.`);
   }
@@ -79,6 +98,9 @@ function readArticle(filename: string) {
     type: field("type") ?? "Research Article",
     difficulty: field("difficulty"),
     lastUpdated: field("lastUpdated"),
+    publishedAt: field("publishedAt"),
+    spineTitle: field("spineTitle"),
+    bookStyle: bookStyle as ResearchBookStyle | undefined,
     note: field("note"),
     quickStart: [...new Set([...list("quickStart"), ...list("tags")])],
     keywords: list("keywords"),
@@ -88,7 +110,7 @@ function readArticle(filename: string) {
   };
 }
 
-export type ResearchArticle = ReturnType<typeof readArticle>;
+export type ResearchArticle = NonNullable<ReturnType<typeof readArticle>>;
 
 let articles: ResearchArticle[] | undefined;
 
@@ -97,7 +119,8 @@ export function getResearchArticles() {
 
   const collection = readdirSync(contentRoot, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith(".md"))
-    .map(({ parentPath, name }) => readArticle(path.join(parentPath, name)));
+    .map(({ parentPath, name }) => readArticle(path.join(parentPath, name)))
+    .filter((article) => article !== null);
   const slugs = new Set<string>();
   for (const { slug } of collection) {
     if (slugs.has(slug)) throw new Error(`Duplicate research article slug: ${slug}`);
