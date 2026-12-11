@@ -2369,7 +2369,7 @@
   border-bottom: 1px solid rgba(184, 138, 68, 0.16);
   background:
     linear-gradient(90deg, rgba(5, 8, 10, 0.98) 0%, rgba(5, 8, 10, 0.88) 42%, rgba(5, 8, 10, 0.42) 78%),
-    url("/images/home-page.png") right center / cover;
+    url("/images/heroes/home-page.png") right center / cover;
 }
 
 .testimonials-hero-inner {

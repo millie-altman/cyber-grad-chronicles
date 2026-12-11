@@ -30,7 +30,7 @@ export default function CareerIntelligenceService({ service }: { service: Career
   return (
     <main className="career-page career-intelligence-page">
       <section className="career-intelligence-hero">
-        <Image className="career-intelligence-hero-image" src="/images/resume-hero.png" alt="A workspace prepared for career review and planning" fill priority sizes="100vw" />
+        <Image className="career-intelligence-hero-image" src="/images/heroes/resume-hero.png" alt="A workspace prepared for career review and planning" fill priority sizes="100vw" />
         <div className="career-intelligence-hero-overlay" />
         <div className="career-container career-intelligence-hero-content">
           <Link className="career-back-link" href="/career">← Career Intelligence</Link>

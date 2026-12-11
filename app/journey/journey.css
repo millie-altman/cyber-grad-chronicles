@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: flex-end;
   padding: 6rem clamp(1.25rem, 8vw, 8rem);
-  background-image: url("/images/journey-page.png");
+  background-image: url("/images/heroes/journey-page.png");
   background-size: cover;
   background-position: center;
   border-bottom: 1px solid var(--border-light);

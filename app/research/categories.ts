@@ -58,11 +58,11 @@ export const researchCategories: {
 ];
 
 export const featuredResearchSlugs: Partial<Record<ResearchCategory, string>> = {
-  "Threat Intelligence": "blackcat-alphv",
-  "AI Security Research": "prompt-injection",
+  "Threat Intelligence": "ransomware-tic-brief",
+  "AI Security Research": "when-systems-falter",
   "Labs & Projects": "cti-research-lab",
-  "Career Field Notes": "common-resume-mistakes",
-  "Career Journal": "opportunity-finally-came",
-  "Community Awareness": "securing-the-interior",
+  "Career Field Notes": "things-i-wish-i-knew-before-breaking-into-tech",
+  "Career Journal": "moved-across-the-country",
+  "Community Awareness": "phishing-red-flags",
 };
 

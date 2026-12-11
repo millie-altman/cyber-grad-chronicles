@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { researchArticles } from "./research/articleData";
+import { getResearchArticles } from "./research/articleData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://cybergradchronicles.com";
@@ -163,7 +163,7 @@ const militarySpousePages: MetadataRoute.Sitemap = [
   },
   ];
 
-  const researchPages: MetadataRoute.Sitemap = researchArticles.map(
+  const researchPages: MetadataRoute.Sitemap = getResearchArticles().map(
     (article) => ({
       url: `${baseUrl}/research/${article.slug}`,
       changeFrequency: "monthly",

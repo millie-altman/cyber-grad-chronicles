@@ -5,8 +5,8 @@ import { notFound } from "next/navigation";
 import LocalBanner from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 
-import { researchArticles } from "../articleData";
-import { contentMap } from "../content";
+import { getResearchArticles } from "../articleData";
+import ResearchMarkdown from "../ResearchMarkdown";
 import "../research.css";
 
 type Props = {
@@ -16,20 +16,20 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  return researchArticles.map((article) => ({
+  return getResearchArticles().map((article) => ({
     slug: article.slug,
   }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const article = researchArticles.find((article) => article.slug === slug);
+  const article = getResearchArticles().find((article) => article.slug === slug);
   if (!article) notFound();
 
   return {
     title: article.title,
     description: article.description,
-    keywords: [article.category, ...article.quickStart],
+    keywords: [article.category, ...article.quickStart, ...article.keywords],
     alternates: { canonical: `/research/${article.slug}` },
     openGraph: {
       type: "article",
@@ -52,17 +52,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ResearchArticlePage({ params }: Props) {
   const { slug } = await params;
-
-  const article = researchArticles.find((article) => article.slug === slug);
+  const articles = getResearchArticles();
+  const article = articles.find((article) => article.slug === slug);
 
   if (!article) {
     notFound();
   }
 
-  const ArticleContent = contentMap[article.slug];
-
-  const relatedArticles = researchArticles.filter(
-    (a) => a.slug !== article.slug && article.related?.includes(a.slug)
+  const relatedArticles = articles.filter(
+    (a) => a.slug !== article.slug && article.related.includes(a.slug)
   );
 
   return (
@@ -90,11 +88,13 @@ export default async function ResearchArticlePage({ params }: Props) {
             ))}
           </div>
 
-          <p className="last-updated">Last Updated: {article.lastUpdated}</p>
+          {article.lastUpdated && (
+            <p className="last-updated">Last Updated: {article.lastUpdated}</p>
+          )}
 
           <nav className="research-reading-links" aria-label="Article sections">
             <a href="#article-analysis">Analysis</a>
-            <a href="#article-takeaways">Key takeaways</a>
+            {article.keyTakeaways.length > 0 && <a href="#article-takeaways">Key takeaways</a>}
             {article.github && <a href="#article-source">Source research</a>}
             {relatedArticles.length > 0 && <a href="#article-related">Related reading</a>}
           </nav>
@@ -107,30 +107,26 @@ export default async function ResearchArticlePage({ params }: Props) {
           )}
 
           <section className="article-section" id="article-analysis">
-            {ArticleContent ? (
-              <ArticleContent />
-            ) : (
-              <p>
-                This article is currently being expanded as part of my
-                Intelligence Library. Check back soon for additional notes,
-                research, and analysis.
-              </p>
-            )}
+            <ResearchMarkdown body={article.body} />
           </section>
 
-          <section className="personal-note">
-            <p>{article.note}</p>
-          </section>
+          {article.note && (
+            <section className="personal-note">
+              <p>{article.note}</p>
+            </section>
+          )}
 
-          <section className="article-section" id="article-takeaways">
-            <h2>Key Takeaways</h2>
+          {article.keyTakeaways.length > 0 && (
+            <section className="article-section" id="article-takeaways">
+              <h2>Key Takeaways</h2>
 
-            <ul>
-              {article.keyTakeaways.map((takeaway) => (
-                <li key={takeaway}>{takeaway}</li>
-              ))}
-            </ul>
-          </section>
+              <ul>
+                {article.keyTakeaways.map((takeaway) => (
+                  <li key={takeaway}>{takeaway}</li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {article.github && (
             <section className="github-callout" id="article-source">

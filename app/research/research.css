@@ -25,7 +25,7 @@
   align-items: center;
   justify-content: flex-start;
   padding: 7rem 8vw;
-  background-image: url("/images/research-page.png");
+  background-image: url("/images/heroes/research-page.png");
   background-size: cover;
   background-position: center;
   border-bottom: 1px solid var(--border-light);
@@ -697,6 +697,30 @@
 
 /* ARTICLE CONTENT */
 
+.research-markdown {
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+
+.research-markdown img {
+  max-width: 100%;
+  height: auto;
+}
+
+.research-markdown pre {
+  overflow-x: auto;
+}
+
+.research-markdown table {
+  border-collapse: collapse;
+}
+
+.research-markdown :is(th, td) {
+  border: 1px solid var(--accent);
+  padding: 0.5rem;
+  text-align: start;
+}
+
 .article-section {
   margin: 3rem 0;
 }
@@ -899,7 +923,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("/images/logo-watermark.png");
+  background-image: url("/images/brand/logo-watermark.png");
   background-repeat: no-repeat;
   background-position: center 6rem;
   background-size: min(460px, 78vw);

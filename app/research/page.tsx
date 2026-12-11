@@ -3,7 +3,7 @@ import LibrarySearch from "../components/ui/LibrarySearch";
 import Link from "next/link";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
-import { researchArticles, ResearchCategory } from "./articleData";
+import { getResearchArticles, type ResearchArticle } from "./articleData";
 import { researchCategories, featuredResearchSlugs } from "./categories";
 import "./research.css";
 
@@ -11,21 +11,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/research" },
 };
 
-const featuredArticle = researchArticles.find(
-  (article) => article.slug === "get-to-know-me"
-);
-
-function getArticlesByCategory(category: ResearchCategory) {
-  return researchArticles.filter(
-    (article) =>
-      article.category === category && article.slug !== featuredArticle?.slug
-  );
-}
-
 function FeaturedResearchCard({
   article,
 }: {
-  article: (typeof researchArticles)[number];
+  article: ResearchArticle;
 }) {
   return (
     <article className="featured-research-card card">
@@ -42,9 +31,9 @@ function FeaturedResearchCard({
 
       <div className="featured-research-content">
         <div className="featured-research-meta">
-          <span>{article.fileId}</span>
+          {article.fileId && <span>{article.fileId}</span>}
           <span>{article.type}</span>
-          <span>{article.difficulty}</span>
+          {article.difficulty && <span>{article.difficulty}</span>}
         </div>
 
         <p className="research-eyebrow">Featured File</p>
@@ -83,86 +72,8 @@ function FeaturedResearchCard({
   );
 }
 
-function ResearchArchiveItem({
-  article,
-}: {
-  article: (typeof researchArticles)[number];
-}) {
-  return (
-    <Link
-      href={`/research/${article.slug}`}
-      className="research-archive-item"
-    >
-      <div className="research-archive-id">
-        <span>{article.fileId}</span>
-      </div>
-
-      <div className="research-archive-main">
-        <div className="research-archive-heading">
-          <h3>{article.title}</h3>
-          <span>{article.type}</span>
-        </div>
-
-        <p>{article.description}</p>
-
-        <div className="research-archive-tags">
-          {article.quickStart.slice(0, 3).map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
-      </div>
-
-      <div className="research-archive-open">
-        <span>Open →</span>
-      </div>
-    </Link>
-  );
-}
-
-function ResearchCard({
-  article,
-}: {
-  article: (typeof researchArticles)[number];
-}) {
-  return (
-    <Link
-      href={`/research/${article.slug}`}
-      className="library-card card with-image"
-    >
-      {article.image ? (
-        <div
-          className="library-card-image"
-          style={{ backgroundImage: `url(${article.image})` }}
-        />
-      ) : (
-        <div className="library-card-image placeholder-image">
-          <span>{article.type}</span>
-        </div>
-      )}
-
-      <div className="library-card-content">
-        <div className="library-card-meta">
-          <span>{article.type}</span>
-          <span>{article.difficulty}</span>
-        </div>
-
-        <h3>{article.title}</h3>
-
-        <p>{article.description}</p>
-
-        <div className="library-card-tags">
-          {article.quickStart.slice(0, 3).map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
-
-        <span className="library-card-link">Open file →</span>
-      </div>
-    </Link>
-  );
-}
-
 export default function ResearchPage() {
+  const researchArticles = getResearchArticles();
   return (
     <>
       <Navbar />
@@ -215,16 +126,18 @@ export default function ResearchPage() {
           anchor="research-library"
           label="Search Research articles"
           noun="articles"
-          hint="Search article titles, summaries, categories, tags, and key takeaways."
+          hint="Find more articles by keyword, or choose a category to see all its articles."
           items={researchArticles.map((article) => ({
             href: `/research/${article.slug}`,
             title: article.title,
             description: article.description,
             category: article.category,
-            meta: article.difficulty + " \u00b7 Updated " + article.lastUpdated,
+            meta: [article.difficulty, article.lastUpdated && "Updated " + article.lastUpdated]
+              .filter(Boolean).join(" \u00b7 "),
             keywords: [
               article.originalTitle ?? "", article.fileId, article.type,
-              article.difficulty, ...article.quickStart, ...article.keyTakeaways,
+              article.difficulty, ...article.quickStart, ...article.keywords,
+              ...article.keyTakeaways, article.body,
             ].join(" "),
           }))}
         >
@@ -237,41 +150,15 @@ export default function ResearchPage() {
           ))}
         </nav>
 
-        {/* START HERE */}
-        {featuredArticle && (
-          <section className="research-section research-start-here">
-            <div className="research-section-header">
-              <p className="research-eyebrow">Start Here</p>
-
-              <h2>The story behind Cyber Grad Chronicles.</h2>
-
-              <p>
-                New to the library? This reflection explains why I started
-                building in public and what this archive is meant to document.
-              </p>
-            </div>
-
-            <div className="featured-library-card">
-              <ResearchCard article={featuredArticle} />
-            </div>
-          </section>
-        )}
-
         {/* LIBRARY SECTIONS */}
         {researchCategories.map((category) => {
-          const articles = getArticlesByCategory(category.label);
+          const categoryFeaturedArticle = researchArticles.find(
+            (article) =>
+              article.category === category.label &&
+              article.slug === featuredResearchSlugs[category.label]
+          ) ?? researchArticles.find((article) => article.category === category.label);
 
-          if (articles.length === 0) return null;
-
-          const featuredSlug = featuredResearchSlugs[category.label];
-
-          const categoryFeaturedArticle = articles.find(
-            (article) => article.slug === featuredSlug
-          );
-
-          const remainingArticles = articles.filter(
-            (article) => article.slug !== featuredSlug
-          );
+          if (!categoryFeaturedArticle) return null;
 
           return (
             <section
@@ -287,25 +174,7 @@ export default function ResearchPage() {
                 <p>{category.description}</p>
               </div>
 
-              {categoryFeaturedArticle && (
-                <FeaturedResearchCard article={categoryFeaturedArticle} />
-              )}
-
-              {remainingArticles.length > 0 && (
-                <div className="research-archive-list">
-                  <div className="research-archive-header">
-                    <p className="research-eyebrow">Additional Files</p>
-                    <span>{remainingArticles.length} entries</span>
-                  </div>
-
-                  {remainingArticles.map((article) => (
-                    <ResearchArchiveItem
-                      article={article}
-                      key={article.slug}
-                    />
-                  ))}
-                </div>
-              )}
+              <FeaturedResearchCard article={categoryFeaturedArticle} />
             </section>
           );
         })}
