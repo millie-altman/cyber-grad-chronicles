@@ -3,13 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-export type ChangelogItem = {
-  date: string;
-  title: string;
-  description: string;
-  href: string;
-  items: string[];
-};
+import type { ChangelogItem } from "./siteUpdates";
 
 type ChangelogExplorerProps = {
   updates: ChangelogItem[];
