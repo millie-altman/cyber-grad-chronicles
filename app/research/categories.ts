@@ -8,6 +8,13 @@ export const researchCategories: {
   description: string;
 }[] = [
   {
+    id: "intelligence-collection",
+    label: "The Intelligence Collection",
+    eyebrow: "The Intelligence Collection",
+    title: "Systems, toolkit, and experiments.",
+    description: "Engineering journals and technical field notes on security tools, research systems, and experiments in progress.",
+  },
+  {
     id: "threat-intelligence",
     label: "Threat Intelligence",
     eyebrow: "Threat Intelligence",
@@ -58,6 +65,7 @@ export const researchCategories: {
 ];
 
 export const featuredResearchSlugs: Partial<Record<ResearchCategory, string>> = {
+  "The Intelligence Collection": "collection-index",
   "Threat Intelligence": "ransomware-tic-brief",
   "AI Security Research": "when-systems-falter",
   "Labs & Projects": "cti-research-lab",

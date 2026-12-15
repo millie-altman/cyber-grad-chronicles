@@ -2,7 +2,7 @@ import { BookOpen, Briefcase, Cpu, FlaskConical, HeartHandshake, NotebookPen, Sh
 import type { ResearchCategory } from "./articleData";
 
 const categoryIcons = {
-  Featured: BookOpen,
+  "The Intelligence Collection": BookOpen,
   "Threat Intelligence": Shield,
   "Labs & Projects": FlaskConical,
   "AI Security Research": Cpu,

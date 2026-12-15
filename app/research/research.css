@@ -1303,6 +1303,12 @@
 
 /* LIBRARY AND READING EXPERIENCE */
 
+.research-founder-links {
+  justify-content: center;
+  margin: 0 auto;
+  padding: 0 1.25rem 3rem;
+}
+
 .intelligence-library .research-hero {
   min-height: auto;
   padding: clamp(1.25rem, 3vw, 2.5rem) max(1.25rem, calc((100vw - 1132px) / 2));

@@ -1,6 +1,6 @@
 ---
 title: The Chronicle Begins
-category: Featured
+category: Career Journal
 fileId: CAR-001
 originalTitle: 'Get to Know Me: The Story Behind Cyber Grad Chronicles'
 type: Personal Chronicle

@@ -126,7 +126,7 @@
 .shelf:global(#career-field-notes) { --leather: #4b3829; --binding: #735740; }
 .shelf:global(#career-journal) { --leather: #41313b; --binding: #5e4349; }
 .shelf:global(#community-awareness) { --leather: #283c39; --binding: #4c5746; }
-.shelf:global(#featured) { --leather: #42362a; --binding: #64513b; }
+.shelf:global(#intelligence-collection) { --leather: #42362a; --binding: #64513b; }
 
 .shelf:focus-visible {
   outline: 2px solid var(--accent-light);

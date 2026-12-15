@@ -53,38 +53,19 @@ export default function ResearchPage() {
 
         <ResearchLibrary books={books} />
 
-        {/* CLOSING CALLOUT */}
-        <section className="research-callout">
-          <div>
-            <p className="research-eyebrow">Why This Library Exists</p>
-
-            <h2>
-              Building from Alaska taught me to document the work before
-              the opportunity arrived.
-            </h2>
-
-            <p>
-              Every file in this library is part of that record: a lab, reflection,
-              research brief, technical project, or resource created while building my
-              path into technology and cybersecurity.
-            </p>
-
-            <div className="research-buttons">
-              {researchArticles.some(({ slug }) => slug === "get-to-know-me") && (
-                <Link href="/research/get-to-know-me" className="research-btn secondary">
-                  Start With My Story
-                </Link>
-              )}
-              <Link href="/about#founders-journey" className="research-btn primary">
-                Read the Journey
-              </Link>
-
-              <Link href="/credentials" className="research-btn secondary">
-                View Credentials
-              </Link>
-            </div>
-          </div>
-        </section>
+        <nav className="research-buttons research-founder-links" aria-label="About the founder">
+          {researchArticles.some(({ slug }) => slug === "get-to-know-me") && (
+            <Link href="/research/get-to-know-me" className="research-btn primary">
+              Start With My Story
+            </Link>
+          )}
+          <Link href="/about" className="research-btn secondary">
+            About the Founder
+          </Link>
+          <Link href="/credentials" className="research-btn secondary">
+            View Credentials
+          </Link>
+        </nav>
       </main>
 
       <Footer />

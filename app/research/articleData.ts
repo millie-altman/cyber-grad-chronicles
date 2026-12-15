@@ -4,7 +4,7 @@ import { parse } from "yaml";
 import { researchCategories } from "./categories";
 
 export type ResearchCategory =
-  | "Featured"
+  | "The Intelligence Collection"
   | "Threat Intelligence"
   | "Labs & Projects"
   | "AI Security Research"
@@ -15,7 +15,6 @@ export type ResearchCategory =
 export type ResearchBookStyle = "standard" | "distinguished";
 
 const categories = new Set<ResearchCategory>([
-  "Featured",
   ...researchCategories.map(({ label }) => label),
 ]);
 const contentRoot = path.join(process.cwd(), "app/research");

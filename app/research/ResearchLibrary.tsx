@@ -159,11 +159,6 @@ function ArticlePreview({ book }: { book: ResearchBook }) {
   );
 }
 
-const shelves = [
-  ...researchCategories,
-  { id: "featured", label: "Featured", eyebrow: "Featured", title: "Featured", description: "" },
-] satisfies typeof researchCategories;
-
 export default function ResearchLibrary({ books }: { books: ResearchBook[] }) {
   const savedView = useSyncExternalStore(subscribeToSavedView, readSavedView, defaultView);
   const [selectedView, setSelectedView] = useState<LibraryView>();
@@ -195,10 +190,9 @@ export default function ResearchLibrary({ books }: { books: ResearchBook[] }) {
         items={books}
         viewControls={<ViewControls view={view} onChange={changeView} />}
         renderCollection={(results) => {
-          const showingCollection = results.length === books.length;
-          const visibleShelves = shelves.filter(({ label }) =>
-            results.some((book) => book.category === label) || (showingCollection && label !== "Featured")
-          );
+          const visibleShelves = results.length === books.length
+            ? researchCategories
+            : researchCategories.filter(({ label }) => results.some((book) => book.category === label));
           return (
             <div className={styles.collection}>
               <nav className={styles.index} aria-label="Jump to collection">
