@@ -34,7 +34,7 @@ export default function HomePage() {
               <Link href="/academy" className="cg-btn primary">Visit the Academy</Link>
               <Link href="/my-journey" className="cg-btn secondary">View My Journey</Link>
             </div>
-            <Link href="/journey" className="cg-hero-text-link">Read the story behind Cyber Grad Chronicles <span aria-hidden="true"> →</span></Link>
+            <Link href="/about#founders-journey" className="cg-hero-text-link">Read the story behind Cyber Grad Chronicles <span aria-hidden="true"> →</span></Link>
           </div>
         </section>
 

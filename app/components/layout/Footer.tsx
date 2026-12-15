@@ -12,7 +12,7 @@ const coreLinks = [
 
 const journeyLinks = [
   { href: "/my-journey", label: "My Journey Dashboard" },
-  { href: "/journey", label: "Founder's Journey" },
+  { href: "/about#founders-journey", label: "Founder's Journey" },
   { href: "/credentials", label: "Credentials" },
   { href: "/changelog", label: "What's New" },
   { href: "/next-chapter", label: "The Next Chapter" },

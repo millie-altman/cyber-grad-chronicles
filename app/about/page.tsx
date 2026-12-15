@@ -1,114 +1,109 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import LocalBanner from "../components/layout/Navbar";
+import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
+import FounderJourney from "./FounderJourney";
 import "./about.css";
 
 export const metadata: Metadata = {
+  title: "About the Founder",
+  description:
+    "Meet Millie Altman, founder of Cyber Grad Chronicles, and follow her work in cybersecurity education, threat intelligence, and AI security.",
   alternates: { canonical: "/about" },
 };
 
-const aboutCards = [
+const evolution = [
   {
-    icon: "✦",
-    title: "My Purpose",
-    text: "To inspire, educate, and connect with those who are passionate about cybersecurity, whether they are just starting out or deep in the field.",
+    title: "Cybersecurity Foundations",
+    skills: "Security principles, networking, risk management, defensive security.",
   },
   {
-    icon: "⌕",
-    title: "What You’ll Find",
-    text: "My journey, technical writeups, research, projects, certifications, and everything I am building as I grow in this ever-evolving industry.",
+    title: "IT & Systems Operations",
+    skills: "Enterprise systems, identity, endpoint management, integrations.",
   },
   {
-    icon: "♙",
-    title: "Who It’s For",
-    text: "Students, professionals, recruiters, military spouses, rural learners, and anyone who believes cybersecurity knowledge should be accessible.",
+    title: "Cyber Threat Intelligence",
+    skills: "Vulnerability analysis, OSINT, threat research, security automation.",
   },
   {
-    icon: "♜",
-    title: "Built With Intention",
-    text: "Every section is designed with clarity, purpose, and the belief that knowledge should be shared, not hoarded.",
+    title: "Software & AI Engineering",
+    skills: "Full-stack applications, intelligent workflows, API integrations.",
+  },
+  {
+    title: "Secure Agentic Systems",
+    skills: "AI security, MCP, trust boundaries, human oversight.",
   },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <LocalBanner />
-
+      <Navbar />
       <main className="about-page">
-        <section className="about-hero">
-          <div className="about-hero-overlay" />
-
-          <div className="about-hero-copy">
-            <p className="about-eyebrow">About Me</p>
-
-            <h1>
-              Why This Site <span>Exists</span>
-            </h1>
-
-            <div className="about-title-line" />
-
-            <p>
-              Cyber Grad Chronicles is my way of giving back, staying
-              accountable, and helping others on their own cybersecurity journey.
-            </p>
-
-            <p>This is more than a website; it is a purpose.</p>
-
-            <Link href="/journey" className="about-btn">
-              Read My Journey
-            </Link>
-          </div>
-        </section>
-
-        <section className="about-intro">
-          <p className="about-eyebrow">Cybersecurity • Education • Community</p>
-
-          <h2>Cybersecurity is more than a profession; it is a calling.</h2>
-
-          <p>
-            I built this space to document the process of learning in public,
-            building technical skills, researching real threats, and creating
-            resources that make cybersecurity feel less intimidating and more
-            accessible.
-          </p>
-        </section>
-
-        <section className="about-card-grid">
-          {aboutCards.map((card) => (
-            <article className="about-card" key={card.title}>
-              <div className="about-card-icon">{card.icon}</div>
-              <h2>{card.title}</h2>
-              <p>{card.text}</p>
-            </article>
-          ))}
-        </section>
-
-        <section className="about-statement">
-          <div className="about-statement-copy">
-            <p className="about-eyebrow">The Bigger Why</p>
-
-            <blockquote>
-              I built this to hold myself accountable, share openly, and
-              contribute positively to a community that has given me so much.
-            </blockquote>
-
-            <div className="about-title-line" />
-
-            <div className="about-buttons">
-              <Link href="/research" className="about-btn">
-                Explore Research
-              </Link>
-
-              <Link href="/connect" className="about-btn secondary">
-                Connect With Me
-              </Link>
+        <header className="about-hero">
+          <div className="about-wrap">
+            <div className="about-bio">
+              <p className="about-label">About the Founder</p>
+              <h1>Millie Altman</h1>
+              <p className="about-role">Founder &middot; Cyber Grad Chronicles</p>
+              <p>
+                I run Cyber Grad Chronicles, where I share hands-on labs,
+                cybersecurity research, and lessons from building a career in
+                technology as a military spouse. I&rsquo;m also exploring job
+                opportunities in Wisconsin.
+              </p>
+              <div className="about-actions">
+                <Link href="/credentials" className="about-primary">View credentials</Link>
+                <Link href="/connect">Connect with me <span aria-hidden="true">&rarr;</span></Link>
+              </div>
             </div>
           </div>
-        </section>
-      </main>
+        </header>
 
+        <nav className="about-index" aria-label="On this page">
+          <div className="about-wrap">
+            <Link href="#professional-evolution">Professional evolution</Link>
+            <Link href="#founders-journey">Founder&rsquo;s journey</Link>
+            <Link href="#career-journal">Career journal</Link>
+          </div>
+        </nav>
+
+        <section className="about-wrap about-section" id="professional-evolution" tabIndex={-1}>
+          <header>
+            <p className="about-label">Technical background</p>
+            <h2>Professional Evolution</h2>
+            <p>An expanding foundation of technical expertise.</p>
+            <p className="about-focus">
+              Current focus
+              <strong>AI Security &amp; Agentic Engineering</strong>
+            </p>
+          </header>
+          <ol className="about-skills">
+            {evolution.map((stage, index) => (
+              <li key={stage.title}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{stage.title}</h3>
+                  <p>{stage.skills}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <FounderJourney />
+
+        <footer className="about-wrap about-closing">
+          <blockquote>
+            I built this to hold myself accountable, share openly, and
+            contribute positively to a community that has given me so much.
+          </blockquote>
+          <div className="about-actions">
+            <Link href="/research" className="about-primary">Explore research</Link>
+            <Link href="/connect">Connect with me <span aria-hidden="true">&rarr;</span></Link>
+          </div>
+        </footer>
+      </main>
       <Footer />
     </>
   );

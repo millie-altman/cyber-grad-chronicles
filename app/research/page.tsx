@@ -75,7 +75,7 @@ export default function ResearchPage() {
                   Start With My Story
                 </Link>
               )}
-              <Link href="/journey" className="research-btn primary">
+              <Link href="/about#founders-journey" className="research-btn primary">
                 Read the Journey
               </Link>
 

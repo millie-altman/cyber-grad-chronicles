@@ -66,7 +66,7 @@ export const navigationGroups: NavigationGroup[] = [
     label: "About the Founder",
     sections: [{ links: [
       { href: "/about", label: "About the Founder" },
-      { href: "/journey", label: "The Founder's Journey" },
+      { href: "/about#founders-journey", label: "The Founder's Journey" },
       { href: "/credentials", label: "Credentials" },
       { href: "https://github.com/millie-altman", label: "GitHub Projects", external: true },
       { href: "/next-chapter#next-01", label: "Digital Twin Roadmap" },

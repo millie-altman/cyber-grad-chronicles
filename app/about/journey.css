@@ -1,0 +1,114 @@
+.journey-map {
+  aspect-ratio: 1.65;
+  margin-block: 1.75rem;
+  border-radius: var(--radius-sm);
+  background: url("/images/heroes/journey-page.png") center / cover;
+}
+
+.about-page .journey-map + blockquote {
+  font-size: 1.25rem;
+  font-style: italic;
+}
+
+.journey-note {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.journey-note summary,
+.journey-note a {
+  color: var(--accent-light);
+  cursor: pointer;
+  padding-block: 0.7rem;
+}
+
+.journey-note p {
+  margin-bottom: 1rem;
+}
+
+.journey-note :is(summary, a):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.journey-timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  padding: 0 0 2rem 1.75rem;
+}
+
+.journey-timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.journey-timeline li:not(:last-child)::before,
+.journey-timeline li::after {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  left: 0.35rem;
+}
+
+.journey-timeline li:not(:last-child)::before {
+  width: 1px;
+  height: 100%;
+  background: var(--border-light);
+}
+
+.journey-timeline li::after {
+  width: 0.55rem;
+  height: 0.55rem;
+  transform: translate(-45%, -50%);
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 1px solid var(--accent);
+}
+
+.journey-timeline li:first-child::after {
+  background: var(--accent-light);
+  box-shadow: 0 0 0 5px var(--hover-glow);
+}
+
+.journey-timeline span {
+  color: var(--accent-light);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.journey-reading li + li {
+  border-top: 1px solid var(--border);
+}
+
+.journey-reading a {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  justify-content: space-between;
+  padding-block: 1.4rem;
+}
+
+.journey-reading li:first-child a {
+  padding-top: 0;
+}
+
+.journey-reading li:last-child a {
+  padding-bottom: 0;
+}
+
+.journey-reading span,
+.journey-reading a:is(:hover, :focus-visible) h3 {
+  color: var(--accent-light);
+}
+
+.journey-reading span {
+  font-size: 1.45rem;
+}
+
+@media (max-width: 980px) {
+  .journey-timeline li {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}
