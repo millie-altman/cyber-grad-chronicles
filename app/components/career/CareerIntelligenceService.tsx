@@ -1,3 +1,4 @@
+import CareerCheckout from "./CareerCheckout";
 import Image from "next/image";
 import Link from "next/link";
 import "./career-intelligence-service.css";
@@ -5,6 +6,7 @@ import "./career-intelligence-options.css";
 
 export type CareerServiceConfig = {
   slug: string;
+  checkout?: { label: string; href: string | undefined }[];
   title: string;
   eyebrow: string;
   description: string;
@@ -50,10 +52,17 @@ export default function CareerIntelligenceService({ service }: { service: Career
       <section className="career-section career-intelligence-main" id="inquiry">
         <div className="career-container career-intelligence-layout">
           <aside className="career-intelligence-note">
-            <p className="career-section-eyebrow">A free resource for now</p>
-            <h2>Thoughtful guidance, while I build this out.</h2>
+            <p className="career-section-eyebrow">{service.checkout ? "Review services" : "A free resource for now"}</p>
+            <h2>{service.checkout ? service.title : "Thoughtful guidance, while I build this out."}</h2>
             <p>{service.intro}</p>
-            <p>This is currently offered free while I strengthen the resources, examples, and advice behind Career Intelligence. Share what you are comfortable sharing, and I will use your context to shape a useful response.</p>
+            {service.checkout ? service.checkout.map(({ label, href }) => (
+              <div key={label}>
+                {service.checkout && service.checkout.length > 1 && <h3>{label}</h3>}
+                <CareerCheckout label={label} href={href} />
+              </div>
+            )) : (
+              <p>This is currently offered free while I strengthen the resources, examples, and advice behind Career Intelligence. Share what you are comfortable sharing, and I will use your context to shape a useful response.</p>
+            )}
             <div className="career-intelligence-note-list">{service.checklist.map((item) => <span key={item}>✦ {item}</span>)}</div>
             {service.resourceLinks && <div className="career-intelligence-resources"><p className="career-section-eyebrow">Helpful resources</p>{service.resourceLinks.map((resource) => resource.external ? <a href={resource.href} target="_blank" rel="noopener noreferrer" key={resource.href}><strong>{resource.label}</strong><span>{resource.description}</span></a> : <Link href={resource.href} key={resource.href}><strong>{resource.label}</strong><span>{resource.description}</span></Link>)}</div>}
           </aside>
@@ -72,7 +81,7 @@ export default function CareerIntelligenceService({ service }: { service: Career
             </div>
             {service.serviceOptions && <fieldset className="career-intelligence-options career-intelligence-field-full"><legend>What kind of support are you looking for?</legend><div>{service.serviceOptions.map((option) => <label key={option.value}><input type="radio" name="support_type" value={option.value} required /><span><strong>{option.label}</strong>{option.description}</span></label>)}</div></fieldset>}
             {service.slug === "resume-review" && <label className="career-intelligence-upload career-intelligence-field-full">Upload your resume<input name="resume" type="file" accept=".pdf,.doc,.docx" /><span>PDF or DOCX is welcome. Please remove sensitive personal information.</span></label>}
-            <label className="career-intelligence-agreement"><input name="acknowledgement" type="checkbox" value="Yes" required /><span>I understand this is an informal, free resource while Career Intelligence is being developed.</span></label>
+            <label className="career-intelligence-agreement"><input name="acknowledgement" type="checkbox" value="Yes" required /><span>{service.checkout ? "I understand that submitting an inquiry does not place an order." : "I understand this is an informal, free resource while Career Intelligence is being developed."}</span></label>
             <button className="career-button career-button-primary" type="submit">Submit inquiry <span aria-hidden="true">→</span></button>
           </form>
         </div>

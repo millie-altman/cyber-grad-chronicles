@@ -1,0 +1,63 @@
+﻿.website-services {
+  padding-block: clamp(3rem, 6vw, 6rem);
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.website-services :is(h1, h2, h3) {
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.website-services h1 {
+  font-size: clamp(2.25rem, 6vw, 4.75rem);
+  margin-block: 0.6rem 1rem;
+}
+
+.website-services section { margin-top: clamp(3rem, 5vw, 5rem); }
+.website-services h2 { margin-bottom: 1.5rem; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.website-services h3 { font-size: 1.25rem; }
+.website-services :is(.eyebrow, .web-price, small, .web-faq a) { color: var(--accent-light); }
+
+.web-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.web-offer {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2vw, 2rem);
+}
+
+.web-packages .web-offer:nth-child(-n+2) { grid-column: span 3; }
+.web-price { font: 2rem/1.3 var(--font-serif); }
+.web-price small { font: 1rem var(--font-sans); }
+.web-action { margin-top: auto; }
+.web-action small { display: block; margin-bottom: 0.75rem; }
+.web-action a {
+  display: block;
+  padding: 0.8rem 1rem;
+  text-align: center;
+  background: var(--accent-light);
+  color: var(--bg-primary);
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+}
+
+.web-action a:hover { background: var(--text-primary); }
+.web-care .web-offer { max-width: 46rem; }
+.web-faq details { border-bottom: 1px solid var(--border-light); }
+.web-faq summary { cursor: pointer; color: var(--text-primary); padding-block: 1rem; }
+.web-faq p { max-width: 75ch; padding-bottom: 1rem; }
+.web-faq a { text-decoration: underline; }
+#refund-policy { margin-top: 2rem; scroll-margin-top: 6rem; }
+#refund-policy h3 { margin-bottom: 0.75rem; }
+
+@media (max-width: 900px) {
+  .web-grid { grid-template-columns: 1fr; }
+  .web-grid .web-offer:nth-child(n) { grid-column: auto; }
+}

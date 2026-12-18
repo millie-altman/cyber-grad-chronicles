@@ -26,6 +26,7 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const portal = process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL?.trim();
   const navigationGroups = [
     { id: "core", title: "Explore CGC", links: coreLinks },
     {
@@ -92,6 +93,7 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="footer-bottom-inner">
           <p>© 2026 Cyber Grad Chronicles · Built by Millie Altman</p>
+          {portal && <p><a href={portal}>Manage your subscription</a></p>}
           <p>Learning in public. Proof in progress.</p>
         </div>
       </div>

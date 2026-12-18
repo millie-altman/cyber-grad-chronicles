@@ -1,3 +1,4 @@
+import CareerCheckout from "../../components/career/CareerCheckout";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -480,6 +481,10 @@ export default function BundlesPage() {
             </p>
           </div>
 
+          <p className="career-purchase-note">
+            Founding client? Use code <strong>FOUNDING50</strong> at checkout for 50% off (5 spots)
+          </p>
+
           <div className="career-bundles-grid career-bundles-grid-detailed">
             {bundles.map((bundle) => (
               <article
@@ -935,18 +940,7 @@ export default function BundlesPage() {
               <strong>$65</strong>
             </div>
 
-            <p>
-              Payment and secure intake functionality will be connected before
-              Career Intelligence services officially launch.
-            </p>
-
-            <button
-              className="career-button career-button-primary career-button-full"
-              type="button"
-              disabled
-            >
-              Purchasing Coming Soon
-            </button>
+            <CareerCheckout href={process.env.NEXT_PUBLIC_STRIPE_FOUNDATION} label="Foundation" />
 
             <p className="career-purchase-note">
               Individual service limits and submission requirements apply.
@@ -987,18 +981,7 @@ export default function BundlesPage() {
               <strong>$95</strong>
             </div>
 
-            <p>
-              Payment and secure intake functionality will be connected before
-              Career Intelligence services officially launch.
-            </p>
-
-            <button
-              className="career-button career-button-primary career-button-full"
-              type="button"
-              disabled
-            >
-              Purchasing Coming Soon
-            </button>
+            <CareerCheckout href={process.env.NEXT_PUBLIC_STRIPE_PRESENCE} label="Career Presence" />
 
             <p className="career-purchase-note">
               All included materials must support one primary target role.
@@ -1039,18 +1022,7 @@ export default function BundlesPage() {
               <strong>$145</strong>
             </div>
 
-            <p>
-              Payment and secure intake functionality will be connected before
-              Career Intelligence services officially launch.
-            </p>
-
-            <button
-              className="career-button career-button-primary career-button-full"
-              type="button"
-              disabled
-            >
-              Purchasing Coming Soon
-            </button>
+            <CareerCheckout href={process.env.NEXT_PUBLIC_STRIPE_COMPLETE} label="Complete Career Review" />
 
             <p className="career-purchase-note">
               Interview Preparation covers one active position and interview

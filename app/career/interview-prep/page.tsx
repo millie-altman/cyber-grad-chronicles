@@ -1,3 +1,4 @@
+import CareerCheckout from "../../components/career/CareerCheckout";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -865,18 +866,7 @@ export default function InterviewPrepPage() {
               <strong>$35</strong>
             </div>
 
-            <p>
-              Payment and secure intake functionality will be connected before
-              Career Intelligence services officially launch.
-            </p>
-
-            <button
-              className="career-button career-button-primary career-button-full"
-              type="button"
-              disabled
-            >
-              Purchasing Coming Soon
-            </button>
+            <CareerCheckout href={process.env.NEXT_PUBLIC_STRIPE_INTERVIEW_PREP} label="Interview Preparation" />
 
             <p className="career-purchase-note">
               Do not submit active assessments, confidential hiring materials,

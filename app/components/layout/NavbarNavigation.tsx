@@ -70,6 +70,7 @@ export default function NavbarNavigation({ children }: { children: ReactNode }) 
         }}
       >
         <div className="navbar-links">
+          <Link className="nav-service-link" href="/services/websites">Website Services</Link>
           {navigationGroups.map((group) => (
             <details
               className="nav-menu"
