@@ -439,7 +439,7 @@ const quickLinks = [
     title: "Resume Rewrite",
     description:
       "A complete rewrite for candidates who need stronger content and structure.",
-    href: "/career/resume-rewrite",
+    href: "/career/resume-review#inquiry",
   },
   {
     title: "LinkedIn Review",
@@ -451,7 +451,7 @@ const quickLinks = [
     title: "GitHub Review",
     description:
       "Focused feedback on repositories, documentation, and proof of work.",
-    href: "/career/github-review",
+    href: "/career/portfolio-review#inquiry",
   },
   {
     title: "Portfolio Review",

@@ -180,7 +180,7 @@ In some situations, material misrepresentations can contribute to the withdrawal
 
 In the United States, employers using third-party background reports may have obligations under the Fair Credit Reporting Act (FCRA), including specific procedures when taking adverse employment action based on those reports.
 
-The applicable requirements depend on the circumstances. See the [FTC and EEOC guidance on employment background checks](<https://www.ftc.gov/business-guidance/resources/background-checks-what-employers-need-know>) for more information.
+The applicable requirements depend on the circumstances. See the [FTC and EEOC guidance on employment background checks](<https://www.eeoc.gov/laws/guidance/background-checks-what-employers-need-know>) for more information.
 
 The important distinction is between an honest mistake and a material misrepresentation.
 
@@ -218,7 +218,7 @@ Whether your experience comes from employment, volunteer work, education, indepe
 
 ## Further Reading
 
-- [Federal Trade Commission — Background Checks](<https://www.ftc.gov/business-guidance/resources/background-checks-what-employers-need-know>)
+- [EEOC and FTC — Background Checks](<https://www.eeoc.gov/laws/guidance/background-checks-what-employers-need-know>)
 - [CareerOneStop — Résumé Resources](<https://www.careeronestop.org/JobSearch/Resumes/resumes.aspx>)
 - [Equal Employment Opportunity Commission](<https://www.eeoc.gov/>)
 

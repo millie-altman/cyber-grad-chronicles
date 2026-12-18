@@ -19,7 +19,7 @@ const prompts = [
 const projects = [
   { title: "CTI Research Lab", text: "Walk through a threat intelligence project from question, collection, and analysis to a finished intelligence product.", href: "/research/cti-research-lab", github: "https://github.com/millie-altman/cti-research-lab" },
   { title: "Python Security Tools", text: "Use a small automation project as a model for documenting purpose, constraints, technical decisions, and lessons learned.", href: "/research/python-security-tools", github: "https://github.com/millie-altman/python-security-tools" },
-  { title: "Ransomware TIC Brief", text: "Study how research becomes a concise, audience-aware brief that demonstrates analysis and communication skills.", href: "/research/ransomware-tic-brief", github: "https://github.com/millie-altman/threat-intelligence-portfolio" },
+  { title: "Ransomware TIC Brief", text: "Study how research becomes a concise, audience-aware brief that demonstrates analysis and communication skills.", href: "/research/ransomware-tic-brief", github: "https://github.com/millie-altman/threat-intelligence-portfolio/blob/main/finished-intelligence/ransomware-tic-brief.md" },
 ];
 
 export default function RewardsPage() {

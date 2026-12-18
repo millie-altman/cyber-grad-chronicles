@@ -1,5 +1,6 @@
 ---
 title: What Building ThreatLens Taught Me About Securing Agentic AI
+github: https://github.com/millie-altman/threat-lens
 category: AI Security Research
 fileId: AI-005
 type: Project Reflection
@@ -107,6 +108,6 @@ If you are building something similar, these are the questions ThreatLens taught
 
 ## What comes next
 
-My next steps are live evaluations for hallucination, attribution and prompt injection; cross-source claim verification; AI extraction of CVEs, indicators, threat actors and ATT&CK techniques; and an experiment with multi-agent orchestration that keeps the same human-approval boundary. The code, threat model and documentation are in the Agentic AI Security Lab repository under `projects/threat-lens`.
+My next steps are live evaluations for hallucination, attribution and prompt injection; cross-source claim verification; AI extraction of CVEs, indicators, threat actors and ATT&CK techniques; and an experiment with multi-agent orchestration that keeps the same human-approval boundary. The code, threat model and documentation are in the [ThreatLens repository](https://github.com/millie-altman/threat-lens).
 
 ThreatLens treats all external content as data and is intended for defensive research and portfolio demonstration only.

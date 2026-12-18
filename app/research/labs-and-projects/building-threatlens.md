@@ -1,6 +1,7 @@
 ---
 title: "Building ThreatLens v0.1.0"
 description: A security-first cyber threat intelligence workbench for collecting public intelligence, drafting cited research, and reviewing articles before export.
+github: https://github.com/millie-altman/threat-lens
 category: Labs & Projects
 fileId: LAB-004
 type: Project Write-Up
@@ -24,7 +25,7 @@ related:
 archiveOrder: 20
 ---
 
-**Release target:** v0.1.0 local MVP | **Status:** Portfolio release preparation | **Repository path:** `projects/threat-lens`
+**Release target:** v0.1.0 local MVP | **Status:** Portfolio release preparation | **Repository:** [millie-altman/threat-lens](https://github.com/millie-altman/threat-lens)
 
 ## Overview
 
@@ -162,6 +163,6 @@ Phases 1 through 9 are largely complete, covering secure collection, the Respons
 
 ## Resources
 
-The repository includes a portfolio overview with a synthetic demo, system architecture, threat model, dependency management notes, development log and a technical lab write-up under `projects/threat-lens/docs/`.
+The repository includes a portfolio overview with a synthetic demo, system architecture, threat model, dependency management notes, development log and a technical lab write-up under `docs/`.
 
 ThreatLens treats all external content as data and is intended for defensive research and portfolio demonstration only.

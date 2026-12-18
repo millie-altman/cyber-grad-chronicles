@@ -6,7 +6,8 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check-links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.9.18",

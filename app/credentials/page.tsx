@@ -134,7 +134,7 @@ const projects = [
       "AI-assisted vulnerability intelligence platform with automated data collection, analysis, human review, and publishing.",
     skills: "Python · APIs · CTI · AI · Security Testing",
     status: "MVP completed",
-    link: "https://github.com/millie-altman/agentic-ai-security/tree/main/projects/threat-lens",
+    link: "https://github.com/millie-altman/threat-lens",
   },
   {
     title: "Cognitive OS",

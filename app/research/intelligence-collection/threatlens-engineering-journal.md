@@ -8,7 +8,7 @@ spineTitle: ThreatLens
 archiveOrder: 5
 tags: ["Systems", "built, preparing release"]
 related: ["collection-index", "building-threatlens"]
-github: https://github.com/millie-altman/agentic-ai-security/tree/main/projects/threat-lens
+github: https://github.com/millie-altman/threat-lens
 ---
 ## 1. Abstract
 ThreatLens is a local CTI workbench. It collects public vulnerability and advisory data, keeps a checksummed history, supports search and comparison, and offers operator-started AI research and drafting. A person approves the exact Markdown before export. Release target: v0.1.0 (preparing release).
@@ -77,4 +77,4 @@ Fix or explain the Linux test failure, tag v0.1.0, measure claim support against
 - Repository docs: `architecture.md`, `threat-model.md`, `lab-writeup.md`, `development-log.md`
 - [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 - [NIST NVD](https://nvd.nist.gov/developers/vulnerabilities)
-- [FIRST EPSS](https://www.first.org/epss/api)
+- [FIRST EPSS](https://api.first.org/epss/)

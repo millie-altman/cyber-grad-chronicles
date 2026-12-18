@@ -78,7 +78,7 @@ const federalSections = [
         name: "2210 — Information Technology Management",
         summary:
           "The main federal IT series. Includes cybersecurity, systems, networking, cloud, support, and security operations roles.",
-        url: "https://www.opm.gov/policy-data-oversight/classification-qualifications/general-schedule-qualification-standards/2200/information-technology-it-management-series-2210/",
+        url: "https://www.opm.gov/policy-data-oversight/classification-qualifications/competency-based-policy/general-schedule/2200/2210-competency-based-policy/competency-based-qualification-standard/",
       },
       {
         name: "0132 — Intelligence Series",
