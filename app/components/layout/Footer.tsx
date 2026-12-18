@@ -93,6 +93,11 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="footer-bottom-inner">
           <p>© 2026 Cyber Grad Chronicles · Built by Millie Altman</p>
+          <p>
+            <Link href="/terms">Terms of Service</Link>
+            {" ? "}
+            <Link href="/refund-policy">Refund Policy</Link>
+          </p>
           {portal && <p><a href={portal}>Manage your subscription</a></p>}
           <p>Learning in public. Proof in progress.</p>
         </div>

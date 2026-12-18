@@ -25,11 +25,7 @@ export const navigationGroups: NavigationGroup[] = [
     label: "Career Intelligence",
     sections: [
       { label: "Career resources", links: [
-        { href: "/career", label: "Career Overview" },
-        { href: "/career/resume-review", label: "Resume Support" },
-        { href: "/career/linkedin-review", label: "LinkedIn Review" },
-        { href: "/career/portfolio-review", label: "Portfolio Tools" },
-        { href: "/career/interview-prep", label: "Interview Preparation" },
+        { href: "/career", label: "Free Career Guides" },
         { href: "/career/ai-tools", label: "AI Tools" },
         { href: "/research#career-field-notes", label: "Career Field Notes" },
       ] },

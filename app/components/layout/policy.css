@@ -1,0 +1,25 @@
+﻿.policy-page {
+  width: min(720px, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  color: var(--text-secondary);
+  font: 400 1.0625rem/1.8 var(--font-sans);
+  overflow-wrap: anywhere;
+}
+
+.policy-page :is(h1, h2) {
+  color: var(--text-primary);
+  letter-spacing: normal;
+  line-height: 1.35;
+}
+
+.policy-page h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.policy-page h2 { margin-top: 2.5rem; font-size: clamp(1.3rem, 3vw, 1.65rem); }
+.policy-page :is(p, ul) { margin-top: 1rem; }
+.policy-page h1 + p { margin: 0.5rem 0 2rem; font-size: 0.95rem; }
+.policy-page ul { list-style: disc; padding-left: 1.35rem; }
+.policy-page li + li { margin-top: 0.8rem; }
+.policy-page strong { color: var(--text-primary); }
+.policy-page li::marker { color: var(--accent-light); }
+.policy-page a { color: var(--accent-light); text-decoration: underline; text-underline-offset: 0.2em; }
+.policy-page a:hover { color: var(--text-primary); }

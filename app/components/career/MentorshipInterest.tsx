@@ -1,3 +1,4 @@
+import SubmissionForm from "../SubmissionForm";
 import "./mentorship-interest.css";
 
 const interests = [
@@ -75,10 +76,11 @@ export default function MentorshipInterest() {
           </article>
         </div>
 
-        <form
+        <SubmissionForm
+          formType="contact"
           className="mentorship-form"
-          action="https://formspree.io/f/xwlvdrdw"
-          method="POST"
+          buttonClassName="career-button career-button-primary mentorship-submit"
+          submitLabel="Submit Mentorship Interest"
         >
           <input type="hidden" name="form_type" value="Mentorship interest" />
           <div className="mentorship-form-header">
@@ -220,13 +222,7 @@ export default function MentorshipInterest() {
               outcome.
             </span>
           </label>
-          <button
-            className="career-button career-button-primary mentorship-submit"
-            type="submit"
-          >
-            Submit Mentorship Interest
-          </button>
-        </form>
+        </SubmissionForm>
       </div>
     </section>
   );

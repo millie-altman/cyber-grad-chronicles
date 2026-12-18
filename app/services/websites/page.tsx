@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../../components/layout/Navbar";
+import BookingLink from "../../components/BookingLink";
 import Footer from "../../components/layout/Footer";
 import { addons, carePlan, packages } from "./catalog";
 import "./websites.css";
@@ -39,9 +40,9 @@ function ServiceCard({ item }: { item: Service }) {
       {"consult" in item ? (
         <div className="web-action">
           <small>50% deposit to start, 50% at launch.</small>
-          <Link href="/connect" aria-label={`Book a free consult for ${item.name}`}>
+          <BookingLink label={`Book a free consult for ${item.name}`}>
             Book a free consult
-          </Link>
+          </BookingLink>
         </div>
       ) : item.href?.trim() ? (
         <div className="web-action">

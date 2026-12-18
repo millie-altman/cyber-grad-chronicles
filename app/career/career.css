@@ -1231,6 +1231,15 @@
   line-height: 1.75;
 }
 
+.career-booking-link {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--accent-light);
+  font-size: 0.875rem;
+  text-align: center;
+  text-decoration: underline;
+}
+
 .career-purchase-note {
   color: var(--text-muted) !important;
   font-size: 0.77rem !important;
@@ -2585,14 +2594,6 @@
 .testimonials-form-note {
   margin: 0;
   text-align: center;
-}
-
-.testimonials-honeypot {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
 }
 
 .testimonials-faq {

@@ -1,3 +1,4 @@
+import SubmissionForm from "../SubmissionForm";
 import CareerCheckout from "./CareerCheckout";
 import Image from "next/image";
 import Link from "next/link";
@@ -67,7 +68,12 @@ export default function CareerIntelligenceService({ service }: { service: Career
             {service.resourceLinks && <div className="career-intelligence-resources"><p className="career-section-eyebrow">Helpful resources</p>{service.resourceLinks.map((resource) => resource.external ? <a href={resource.href} target="_blank" rel="noopener noreferrer" key={resource.href}><strong>{resource.label}</strong><span>{resource.description}</span></a> : <Link href={resource.href} key={resource.href}><strong>{resource.label}</strong><span>{resource.description}</span></Link>)}</div>}
           </aside>
 
-          <form className="career-intelligence-form" action={service.slug === "resume-review" || service.slug === "linkedin-review" || service.slug === "portfolio-review" ? "https://formspree.io/f/xrpewywr" : "https://formspree.io/f/mpqgdjge"} method="POST" encType="multipart/form-data">
+          <SubmissionForm
+            formType="contact"
+            className="career-intelligence-form"
+            buttonClassName="career-button career-button-primary"
+            submitLabel="Submit inquiry"
+          >
             <input type="hidden" name="form_type" value={`${service.title} inquiry`} />
             <input type="hidden" name="service" value={service.title} />
             <div className="career-intelligence-form-heading"><p className="career-section-eyebrow">{service.title} inquiry</p><h2>Tell me what you are working toward.</h2><p>Share a little context so I can understand where feedback would be most useful.</p></div>
@@ -80,10 +86,9 @@ export default function CareerIntelligenceService({ service }: { service: Career
               <label className="career-intelligence-field-full">Anything else I should know?<textarea name="additional_context" rows={4} placeholder="Optional context about your experience, goals, or constraints." /></label>
             </div>
             {service.serviceOptions && <fieldset className="career-intelligence-options career-intelligence-field-full"><legend>What kind of support are you looking for?</legend><div>{service.serviceOptions.map((option) => <label key={option.value}><input type="radio" name="support_type" value={option.value} required /><span><strong>{option.label}</strong>{option.description}</span></label>)}</div></fieldset>}
-            {service.slug === "resume-review" && <label className="career-intelligence-upload career-intelligence-field-full">Upload your resume<input name="resume" type="file" accept=".pdf,.doc,.docx" /><span>PDF or DOCX is welcome. Please remove sensitive personal information.</span></label>}
+            {service.slug === "resume-review" && <p className="career-intelligence-field-full">Email your resume to <a href="mailto:cybergradchronicles@gmail.com">cybergradchronicles@gmail.com</a>.</p>}
             <label className="career-intelligence-agreement"><input name="acknowledgement" type="checkbox" value="Yes" required /><span>{service.checkout ? "I understand that submitting an inquiry does not place an order." : "I understand this is an informal, free resource while Career Intelligence is being developed."}</span></label>
-            <button className="career-button career-button-primary" type="submit">Submit inquiry <span aria-hidden="true">→</span></button>
-          </form>
+          </SubmissionForm>
         </div>
       </section>
 
