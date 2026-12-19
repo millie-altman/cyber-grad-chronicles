@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+﻿import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import Navbar from "../../components/layout/Navbar";
 import BookingLink from "../../components/BookingLink";
@@ -8,11 +8,11 @@ import "./websites.css";
 
 const url = "https://cybergradchronicles.com/services/websites";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Website Services for Cybersecurity Professionals and Small Businesses",
   description: "Compare custom websites from $249, from cybersecurity portfolios to business sites with booking, payments and AI. Explore audits and monthly care.",
   alternates: { canonical: url },
-};
+});
 
 const schema = {
   "@context": "https://schema.org",

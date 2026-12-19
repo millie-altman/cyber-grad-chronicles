@@ -1,4 +1,6 @@
 ---
+date: "2026-12-15"
+updated: "2026-12-15"
 title: "IP Enrichment Tool Field Notes"
 description: "Looking up IP reputation in AbuseIPDB during alert triage."
 category: The Intelligence Collection

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import ResearchLibrary, { type ResearchBook } from "./ResearchLibrary";
 import Link from "next/link";
 import Navbar from "../components/layout/Navbar";
@@ -7,9 +7,12 @@ import { getResearchArticles } from "./articleData";
 import { researchCategories, featuredResearchSlugs } from "./categories";
 import "./research.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Cybersecurity Research Library",
+  description:
+    "Cybersecurity students and career changers can explore threat profiles, hands-on lab notes, AI security research, and lessons from building a career in IT.",
   alternates: { canonical: "/research" },
-};
+});
 
 export default function ResearchPage() {
   const researchArticles = getResearchArticles();

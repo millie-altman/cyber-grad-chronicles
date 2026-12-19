@@ -1,4 +1,6 @@
 ---
+date: "2026-12-15"
+updated: "2026-12-17"
 title: "ThreatLens Engineering Journal"
 description: "A local cyber threat intelligence workbench with verified history, tool-free AI research and human approval."
 category: The Intelligence Collection

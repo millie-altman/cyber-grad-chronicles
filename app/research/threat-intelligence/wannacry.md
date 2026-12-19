@@ -7,7 +7,8 @@ type: Ransomware Analysis
 difficulty: Beginner
 description: A global ransomware outbreak that spread rapidly using worm-like behavior and exposed the impact of unpatched systems.
 image: /images/research/threat-intelligence/wannacry.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - CTI Focus
   - Ransomware

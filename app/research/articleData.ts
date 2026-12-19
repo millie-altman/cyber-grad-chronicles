@@ -19,6 +19,11 @@ const categories = new Set<ResearchCategory>([
 ]);
 const contentRoot = path.join(process.cwd(), "app/research");
 
+const articleDate = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+
 function readArticle(filename: string) {
   const slug = path.basename(filename, ".md");
   const source = readFileSync(filename, "utf8").trimStart();
@@ -72,6 +77,8 @@ function readArticle(filename: string) {
   }
 
   const image = field("image");
+  const date = field("date");
+  const updated = field("updated");
   const github = field("github");
   const bookStyle = field("bookStyle");
   if (bookStyle && bookStyle !== "standard" && bookStyle !== "distinguished") {
@@ -99,8 +106,10 @@ function readArticle(filename: string) {
     originalTitle: field("originalTitle"),
     type: field("type") ?? "Research Article",
     difficulty: field("difficulty"),
-    lastUpdated: field("lastUpdated"),
-    publishedAt: field("publishedAt"),
+    updated,
+    date,
+    lastUpdated: updated ? articleDate.format(new Date(updated)) : field("lastUpdated"),
+    publishedAt: date ? articleDate.format(new Date(date)) : field("publishedAt"),
     spineTitle: field("spineTitle"),
     bookStyle: bookStyle as ResearchBookStyle | undefined,
     bookmark: metadata.bookmark === true,

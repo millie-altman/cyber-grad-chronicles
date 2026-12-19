@@ -7,7 +7,8 @@ type: Career Reflection
 difficulty: Beginner
 description: A personal look at veteran and military-spouse unemployment, underemployment, relocation barriers, and the gap between being qualified and being given an opportunity.
 image: /images/research/career-journal/still-waiting.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Military Spouse
   - Veteran Employment

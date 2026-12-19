@@ -7,7 +7,8 @@ type: Personal Chronicles
 difficulty: Beginner
 description: A candid reflection on leaving Alaska for a new career opportunity, returning home four days later, and learning that changing direction does not erase how far you have come.
 image: /images/research/career-journal/moving-for-career.png
-lastUpdated: October 2026
+date: "2026-10-17"
+updated: "2026-10-17"
 quickStart:
   - Career Reflection
   - Resilience

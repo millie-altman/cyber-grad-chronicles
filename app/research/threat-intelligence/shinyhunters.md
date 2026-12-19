@@ -6,7 +6,8 @@ originalTitle: 'Threat Actor Profile: ShinyHunters'
 type: Developing Threat Actor Profile
 difficulty: Intermediate
 description: A September 25, 2026 assessment of the FBIJobs.gov incident, separating the reported investigation from unverified data-volume and intrusion-method claims.
-lastUpdated: September 28, 2026
+date: "2026-09-28"
+updated: "2026-09-28"
 quickStart:
   - ShinyHunters
   - FBIJobs.gov

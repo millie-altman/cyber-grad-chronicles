@@ -7,7 +7,8 @@ type: Cyber Awareness Guide
 difficulty: Beginner
 description: A practical breakdown of password reuse, passphrases, credential stuffing, password managers, and account protection.
 image: /images/research/community-awareness/password.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Beginner Friendly
   - Cyber Awareness

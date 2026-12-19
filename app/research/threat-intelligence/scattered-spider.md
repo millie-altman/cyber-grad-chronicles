@@ -7,7 +7,8 @@ type: Threat Actor Profile
 difficulty: Intermediate
 description: A cybercriminal actor known for social engineering, SIM swapping, help desk impersonation, and MFA fatigue attacks.
 image: /images/research/threat-intelligence/scattered-spider.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - CTI Focus
   - Social Engineering

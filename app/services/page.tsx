@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+﻿import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
@@ -6,11 +6,11 @@ import { reviews, bundles, sites, extras, care, type Offering } from "./offering
 import { faqCategories } from "./faq";
 import "./services.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Career and Website Services",
   description: "Compare career reviews, resume rewrites, interview guides, website packages and monthly website care.",
   alternates: { canonical: "/services" },
-};
+});
 
 function Cards({ items }: { items: Offering[] }) {
   return (

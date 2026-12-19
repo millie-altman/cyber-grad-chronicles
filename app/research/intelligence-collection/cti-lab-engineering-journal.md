@@ -1,4 +1,6 @@
 ---
+date: "2026-12-15"
+updated: "2026-12-15"
 title: "Purple Team CTI Lab Engineering Journal"
 description: "Emulating ATT&CK techniques in an isolated Wazuh and Sysmon lab to find and close detection gaps."
 category: The Intelligence Collection

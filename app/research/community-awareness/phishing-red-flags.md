@@ -7,7 +7,8 @@ type: Community Threat Brief
 difficulty: Beginner
 description: Real phishing, smishing, vishing, payroll fraud, and social engineering stories shared by members of my Alaska community.
 image: /images/research/community-awareness/phishing-red-flags.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Beginner Friendly
   - Phishing

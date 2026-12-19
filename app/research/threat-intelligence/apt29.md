@@ -7,7 +7,8 @@ type: Threat Actor Profile
 difficulty: Intermediate
 description: A Russian-linked espionage actor known for stealthy intelligence collection and long-term persistence.
 image: /images/research/threat-intelligence/apt29.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - CTI Focus
   - Espionage

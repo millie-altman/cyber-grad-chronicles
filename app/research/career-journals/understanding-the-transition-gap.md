@@ -7,7 +7,8 @@ type: Webinar Reflection
 difficulty: Beginner
 description: A reflection on military transition, identity, deservingness, and rebuilding an internal sense of legitimacy beyond roles, titles, and external validation.
 image: /images/research/career-journal/transition-gap.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Military Transition
   - Identity

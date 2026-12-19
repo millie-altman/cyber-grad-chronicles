@@ -1,4 +1,6 @@
 ---
+date: "2026-12-15"
+updated: "2026-12-15"
 title: "Secure MCP Server Engineering Journal"
 description: "Design notes for a defensive MCP server with explicit trust boundaries. In development."
 category: The Intelligence Collection

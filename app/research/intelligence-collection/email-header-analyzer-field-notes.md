@@ -1,4 +1,6 @@
 ---
+date: "2026-12-15"
+updated: "2026-12-15"
 title: "Email Header Analyzer Field Notes"
 description: "A small Python triage tool for authentication failures and sender mismatches in email headers."
 category: The Intelligence Collection

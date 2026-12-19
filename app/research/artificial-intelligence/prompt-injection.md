@@ -7,7 +7,8 @@ image: /images/research/ai-security/agentic-ai.png
 type: Agentic AI Security Research
 difficulty: Intermediate
 description: How prompt injection can redirect tool-enabled agents, and why authorization, least privilege, and action validation belong outside the model.
-lastUpdated: September 28, 2026
+date: "2026-09-28"
+updated: "2026-09-28"
 quickStart:
   - Agentic AI
   - Prompt Injection

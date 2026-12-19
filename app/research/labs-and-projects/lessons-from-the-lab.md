@@ -7,7 +7,8 @@ type: Lab Reflection
 difficulty: Beginner
 description: A reflection on building labs, writing security tools, documenting failures, and turning hands-on work into portfolio proof.
 image: /images/research/labs-and-projects/lessons-from-the-lab.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Hands-On
   - Portfolio Projects

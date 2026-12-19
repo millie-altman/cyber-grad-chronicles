@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import Navbar from "../../../components/layout/Navbar";
 import Footer from "../../../components/layout/Footer";
 import "../../military-spouse-hub.css";
 import "../career.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Federal Jobs for Military Spouses",
+  description:
+    "Military spouses considering federal employment can learn how federal hiring works, what application terms mean, and where to begin a USAJOBS search.",
   alternates: { canonical: "/military-spouse-hub/career/federal-jobs" },
-};
+});
 
 const federalSections = [
   {

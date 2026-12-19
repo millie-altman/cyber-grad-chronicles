@@ -7,7 +7,8 @@ type: Personal Chronicle
 difficulty: Beginner
 description: The personal story behind this site, my cybersecurity journey, and why I decided to learn in public.
 image: /images/research/career-journal/get-to-know-me.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Start Here
   - Personal Story

@@ -1,13 +1,15 @@
-﻿import type { Metadata } from "next";
+﻿import { pageMetadata } from "@/app/pageMetadata";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import RequestForm from "./RequestForm";
 import "./connect.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Connect",
+  description:
+    "Have a career question or a website project in mind? Learn how to contact Millie, describe the help you need, and suggest a time for a free call.",
   alternates: { canonical: "/connect" },
-};
+});
 
 export default function ConnectPage() {
   return (

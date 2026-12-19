@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import Navbar from "../../../components/layout/Navbar";
 import Footer from "../../../components/layout/Footer";
 import "../../military-spouse-hub.css";
 import "../career.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "PCS Moves and Career Planning",
+  description:
+    "Military spouses preparing for a PCS move can learn how to plan a job search around housing changes, family needs, and the demands of relocation.",
   alternates: { canonical: "/military-spouse-hub/career/relocation-survival-kit" },
-};
+});
 
 const timeline = [
   {

@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import Link from "next/link";
 import "../military-spouse-hub.css";
 import "./where-to-start.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Military Spouse Hub Starting Guide",
+  description:
+    "Military spouses unsure where to begin can identify their most pressing need and find a first step toward education, career planning, or community support.",
   alternates: { canonical: "/military-spouse-hub/where-to-start" },
-};
+});
 
 const startingPoints = [
   {

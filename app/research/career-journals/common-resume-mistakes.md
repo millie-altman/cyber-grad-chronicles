@@ -6,7 +6,8 @@ type: Career Guide
 difficulty: Beginner
 description: Ten résumé mistakes that can complicate hiring, and practical ways to present your employment history, credentials, technical skills, and projects accurately.
 image: /images/research/career-field-notes/resume-image.png
-lastUpdated: November 16, 2026
+date: "2026-11-16"
+updated: "2026-12-17"
 quickStart:
   - Resume Accuracy
   - Employment Verification

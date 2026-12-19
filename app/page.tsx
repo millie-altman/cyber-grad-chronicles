@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import LocalBanner from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Link from "next/link";
 import { siteUpdates } from "./changelog/siteUpdates";
 import "./home.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Cybersecurity Learning and Careers",
+  description:
+    "Students, career changers, military spouses, and rural learners can explore cybersecurity lessons, hands-on research, and guides to finding work in tech.",
   alternates: { canonical: "/" },
-};
+});
 
 const coreAreas = [
   { number: "01", title: "Academy", href: "/academy", description: "Build practical cybersecurity knowledge through lessons, learning paths, quizzes, achievements, and module completion.", link: "Start learning" },

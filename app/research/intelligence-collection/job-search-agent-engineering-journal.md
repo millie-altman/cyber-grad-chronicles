@@ -1,4 +1,6 @@
 ---
+date: "2026-12-15"
+updated: "2026-12-15"
 title: "Human-Approved Job Search Agent Engineering Journal"
 description: "A specification for a user-initiated job search agent that never applies without approval."
 category: The Intelligence Collection

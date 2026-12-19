@@ -7,7 +7,8 @@ type: Career Reflection
 difficulty: Beginner
 description: What I learned building a cybersecurity career from a place many people underestimate, and why proof mattered more than proximity.
 image: /images/research/career-journal/building-from-alaska.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Career Prep
   - Learning in Public

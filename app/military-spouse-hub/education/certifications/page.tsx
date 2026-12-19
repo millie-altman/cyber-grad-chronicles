@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Navbar from "../../../components/layout/Navbar";
 import Footer from "../../../components/layout/Footer";
 import Link from "next/link";
 import "../../military-spouse-hub.css";
 import "../education.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Certifications for Military Spouses",
+  description:
+    "Military spouses considering a new career can learn how to choose certifications that match a target role and give structure to their next stage of study.",
   alternates: { canonical: "/military-spouse-hub/education/certifications" },
-};
+});
 
 const certificationRoadmap = [
   {

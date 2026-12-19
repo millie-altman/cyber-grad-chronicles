@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import Navbar from "../../../components/layout/Navbar";
 import Footer from "../../../components/layout/Footer";
 import "../../military-spouse-hub.css";
 import "../career.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Military Spouse Interview Prep",
+  description:
+    "Military spouses preparing for interviews can learn how to choose examples, explain career changes, and practice answers to questions about cybersecurity roles.",
   alternates: { canonical: "/military-spouse-hub/career/interview-prep" },
-};
+});
 
 const interviewSections = [
   {

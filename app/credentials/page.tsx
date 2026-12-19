@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import "./credentials.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Millie Altman’s IT Credentials",
+  description:
+    "Employers and collaborators can review Millie Altman’s experience, education, technical skills, and projects in IT operations, cybersecurity, AI, and software.",
   alternates: { canonical: "/credentials" },
-};
+});
 
 const experience = [
   {

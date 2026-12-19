@@ -7,7 +7,8 @@ type: Threat Actor Profile
 difficulty: Intermediate
 description: A Chinese state-linked actor associated with living-off-the-land techniques and critical infrastructure targeting.
 image: /images/research/threat-intelligence/volt-typhoon.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - CTI Focus
   - Living-off-the-Land

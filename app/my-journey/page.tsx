@@ -1,8 +1,15 @@
+import { pageMetadata } from "@/app/pageMetadata";
 import { Gift, Sparkles, Target } from "lucide-react";
 import Link from "next/link";
 import LocalBanner from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import "../home.css";
+
+export const metadata = pageMetadata({
+  title: "My Journey Dashboard",
+  description:
+    "Signed-in learners can see where personal progress will appear, find career resources, and learn where to look for rewards and achievement information.",
+});
 
 export default function MyJourneyPage() {
   return (

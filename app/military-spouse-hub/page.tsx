@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import Link from "next/link";
 import "./military-spouse-hub.css";
 import "./military-spouse-home.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Military Spouse Hub",
+  description:
+    "Military spouses can find education funding, explore portable careers, and learn how to keep working toward their goals through moves and career breaks.",
   alternates: { canonical: "/military-spouse-hub" },
-};
+});
 
 const sections = [
   {

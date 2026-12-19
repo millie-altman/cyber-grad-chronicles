@@ -6,7 +6,8 @@ type: Career Guide
 difficulty: Beginner
 description: Millie Altman reflects on building technical experience, navigating rejection, translating transferable skills, and finding a sustainable path into technology and cybersecurity.
 image: /images/research/career-field-notes/breaking-into-tech.png
-lastUpdated: November 16, 2026
+date: "2026-11-16"
+updated: "2026-11-16"
 quickStart:
   - Breaking Into Tech
   - Entry-Level Careers

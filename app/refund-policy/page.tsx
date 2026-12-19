@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import PolicyPage from "../components/layout/PolicyPage";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Refund Policy",
+  description:
+    "Clients can learn when a full refund is available and how refund rules differ for career services, website projects, audits, and monthly website care.",
   alternates: { canonical: "/refund-policy" },
-};
+});
 
 export default function RefundPolicy() {
   return (

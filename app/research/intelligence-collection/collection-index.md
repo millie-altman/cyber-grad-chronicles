@@ -1,4 +1,6 @@
 ---
+date: "2026-12-15"
+updated: "2026-12-15"
 title: Collection Index
 category: The Intelligence Collection
 type: Reading Guide

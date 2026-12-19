@@ -1,3 +1,4 @@
+import { brandedTitle } from "@/app/pageMetadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,7 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/research/${article.slug}` },
     openGraph: {
       type: "article",
-      title: article.title,
+      publishedTime: article.date,
+      modifiedTime: article.updated ?? article.date,
+      title: brandedTitle(article.title),
       description: article.description,
       url: `/research/${article.slug}`,
       siteName: "Cyber Grad Chronicles",
@@ -60,12 +63,28 @@ export default async function ResearchArticlePage({ params }: Props) {
     notFound();
   }
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    author: { "@type": "Person", name: "Millie Altman" },
+    datePublished: article.date,
+    dateModified: article.updated ?? article.date,
+    url: `https://cybergradchronicles.com/research/${article.slug}`,
+  };
+
   const relatedArticles = articles.filter(
     (a) => a.slug !== article.slug && article.related.includes(a.slug)
   );
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <LocalBanner />
 
       <main className="research-page research-watermark">
@@ -82,6 +101,15 @@ export default async function ResearchArticlePage({ params }: Props) {
 
           <h1 className="blog-title">{article.title}</h1>
 
+          {article.date && (
+            <p className="last-updated">
+              Published <time dateTime={article.date}>{article.publishedAt}</time>
+              {article.updated && article.updated !== article.date && (
+                <> · Updated <time dateTime={article.updated}>{article.lastUpdated}</time></>
+              )}
+            </p>
+          )}
+
           <p className="blog-meta">{article.description}</p>
 
           <div className="quick-start-tags">
@@ -89,10 +117,6 @@ export default async function ResearchArticlePage({ params }: Props) {
               <span key={tag}>{tag}</span>
             ))}
           </div>
-
-          {article.lastUpdated && (
-            <p className="last-updated">Last Updated: {article.lastUpdated}</p>
-          )}
 
           <nav className="research-reading-links" aria-label="Article sections">
             <a href="#article-analysis">Analysis</a>

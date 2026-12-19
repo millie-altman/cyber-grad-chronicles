@@ -7,7 +7,8 @@ type: Threat Actor Profile
 difficulty: Intermediate
 description: A North Korean threat actor linked to espionage, destructive malware, and financial theft.
 image: /images/research/threat-intelligence/lazarus-group.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - CTI Focus
   - Financial Theft

@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import "../research/research.css";
 import "./next-chapter.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   alternates: { canonical: "/next-chapter" },
   title: "The Next Chapter | Coming to the Chronicles",
   description: "A preview of the next features, learning tools, career resources, and community experiences coming to Cyber Grad Chronicles.",
-};
+});
 
 type CoreAreaId = "academy" | "career" | "research" | "community" | "founder";
 type ChapterFile = { id: string; status: string; title: string; description: string; details: string[]; tags: string[]; coreArea: CoreAreaId; href?: string };

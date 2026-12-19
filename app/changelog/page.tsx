@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import LocalBanner from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
@@ -6,9 +6,12 @@ import ChangelogExplorer from "./ChangelogExplorer";
 import { siteUpdates, type ChangelogItem } from "./siteUpdates";
 import "../home.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Site Updates and Changelog",
+  description:
+    "Returning readers can see what has changed on Cyber Grad Chronicles, explore recent improvements, and learn which updates are planned for the site.",
   alternates: { canonical: "/changelog" },
-};
+});
 
 const planned: ChangelogItem[] = [
   { date: "Coming next", title: "Digital Twin", description: "A connected, interactive view of the founder story, credentials, projects, research, and career direction behind the Chronicles.", href: "/next-chapter#next-01", items: ["Interactive profile", "Career timeline", "Connected proof", "Archive navigation"] },

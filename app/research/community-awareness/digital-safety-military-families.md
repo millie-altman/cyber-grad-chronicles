@@ -7,7 +7,8 @@ type: Cyber Awareness Guide
 difficulty: Beginner
 description: Practical cybersecurity guidance designed around military life, relocation, deployments, and career transitions.
 image: /images/research/community-awareness/digital-safety-military-families.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Military Families
   - Cyber Awareness

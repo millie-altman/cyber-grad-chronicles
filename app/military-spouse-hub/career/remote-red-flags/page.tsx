@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import Navbar from "../../../components/layout/Navbar";
 import Footer from "../../../components/layout/Footer";
 import "../../military-spouse-hub.css";
 import "../career.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Remote Job Scams and Military Life",
+  description:
+    "Military spouses looking for flexible work can learn how to spot fake remote jobs, check suspicious offers, and protect their information during a search.",
   alternates: { canonical: "/military-spouse-hub/career/remote-red-flags" },
-};
+});
 
 const redFlagSections = [
   {

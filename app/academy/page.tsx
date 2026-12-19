@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import LibrarySearch from "../components/ui/LibrarySearch";
 import Image from "next/image";
 import Link from "next/link";
 import { academyModules } from "./academyData";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Cybersecurity Academy for Beginners",
+  description:
+    "New to cybersecurity? Learn how to protect your accounts, recognize scams, share files safely, and explore security careers through short beginner lessons.",
   alternates: { canonical: "/academy" },
-};
+});
 
 export default function AcademyPage() {
   const lessonCount = academyModules.reduce(

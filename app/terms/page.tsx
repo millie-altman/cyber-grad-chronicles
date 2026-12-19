@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import PolicyPage from "../components/layout/PolicyPage";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Service",
+  description:
+    "Site visitors and clients can learn how purchases, project responsibilities, confidentiality, AI use, and intellectual property are handled across services.",
   alternates: { canonical: "/terms" },
-};
+});
 
 export default function TermsofService() {
   return (

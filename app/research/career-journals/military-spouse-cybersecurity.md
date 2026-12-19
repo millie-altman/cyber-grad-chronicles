@@ -7,7 +7,8 @@ type: Career Reflection
 difficulty: Beginner
 description: How military life shaped the way I approach cybersecurity, resilience, and building a portable career.
 image: /images/research/career-journal/military-spouse-cybersecurity.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Military Spouse
   - Career Reflection

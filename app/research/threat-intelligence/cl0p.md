@@ -7,7 +7,8 @@ type: Ransomware Analysis
 difficulty: Intermediate
 description: A ransomware and extortion group associated with large-scale data theft, file transfer exploitation, and mass victim notification campaigns.
 image: /images/research/threat-intelligence/clop.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - CTI Focus
   - Ransomware

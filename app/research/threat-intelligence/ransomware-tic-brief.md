@@ -7,7 +7,8 @@ type: Finished Intelligence
 difficulty: Intermediate
 description: A finished intelligence brief analyzing ransomware trends, operational patterns, defensive implications, and stakeholder-focused recommendations.
 image: /images/research/threat-intelligence/tic-brief.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - CTI Focus
   - Finished Intelligence

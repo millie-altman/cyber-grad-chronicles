@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import "./career-home.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Free Career Guides",
+  description:
+    "Job seekers and military spouses can learn where to look for work, how to explain career breaks, and how to spot warning signs in remote job listings.",
   alternates: { canonical: "/career" },
-};
+});
 
 const militarySpouseResources = [
   { title: "AI Tools", text: "Use practical prompts for resumes, LinkedIn, interviews, career pivots, and portfolio planning.", href: "/career/ai-tools" },

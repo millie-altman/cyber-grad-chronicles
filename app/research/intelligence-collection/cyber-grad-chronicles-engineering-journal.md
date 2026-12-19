@@ -1,4 +1,6 @@
 ---
+date: "2026-12-15"
+updated: "2026-12-15"
 title: "Cyber Grad Chronicles Engineering Journal"
 description: "The architecture and security of a Markdown-driven cybersecurity education and research site."
 category: The Intelligence Collection

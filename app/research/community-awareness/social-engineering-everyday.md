@@ -7,7 +7,8 @@ type: Cyber Awareness Guide
 difficulty: Beginner
 description: Understanding the psychology behind social engineering, why attackers target people first, and practical ways to recognize manipulation.
 image: /images/research/community-awareness/social-engineering-everyday.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Social Engineering
   - Cyber Awareness

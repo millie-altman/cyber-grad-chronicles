@@ -7,7 +7,8 @@ type: Project Write-Up
 difficulty: Beginner
 description: How I built Python tools for phishing analysis, header review, indicator enrichment, and repeatable analyst workflows.
 image: /images/research/labs-and-projects/python-security-tools.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Python
   - Security Automation

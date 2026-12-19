@@ -6,7 +6,8 @@ originalTitle: 'Autonomous Offensive Cyber: Analysis of Booz Allen''s The Offens
 type: Agentic AI Research Analysis
 difficulty: Intermediate
 description: An analysis of Booz Allen's Cyber Weapon Index, the difference between vulnerability research and intrusion execution, and the limits of controlled evaluations.
-lastUpdated: September 28, 2026
+date: "2026-09-28"
+updated: "2026-09-28"
 quickStart:
   - Agentic AI
   - Booz Allen

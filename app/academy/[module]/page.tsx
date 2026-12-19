@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/app/pageMetadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +11,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/academy/[module]">): Promise<Metadata> {
   const academyModule = getAcademyModule((await params).module);
-  return academyModule ? { title: academyModule.title, description: academyModule.description, alternates: { canonical: `/academy/${academyModule.slug}` } } : {};
+  return academyModule ? pageMetadata({ title: academyModule.title, description: academyModule.description, alternates: { canonical: `/academy/${academyModule.slug}` } }) : {};
 }
 
 export default async function ModulePage({ params }: PageProps<"/academy/[module]">) {

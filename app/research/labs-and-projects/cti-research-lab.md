@@ -7,7 +7,8 @@ type: Project Write-Up
 difficulty: Intermediate
 description: A breakdown of my Wazuh, Sysmon, Kali Linux, Atomic Red Team, MITRE ATT&CK, and Diamond Model lab environment.
 image: /images/research/labs-and-projects/cti-research-lab.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - CTI Focus
   - Threat Hunting

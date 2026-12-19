@@ -1,4 +1,6 @@
 ---
+date: "2026-12-15"
+updated: "2026-12-15"
 title: "Agent Security Playground Engineering Journal"
 description: "A planned comparison of a vulnerable mock agent and a hardened one. Design only."
 category: The Intelligence Collection

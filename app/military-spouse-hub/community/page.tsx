@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
@@ -6,9 +6,12 @@ import EncouragementFlashcard from "./EncouragementFlashcard";
 import "../military-spouse-hub.css";
 import "./encouragement.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Military Spouse Community",
+  description:
+    "Military spouses starting over after a move can find encouragement and learn how to recognize progress when family changes interrupt their career plans.",
   alternates: { canonical: "/military-spouse-hub/community" },
-};
+});
 
 const reminders = [
   ["01", "You still count", "Your goals do not become less important because someone else’s orders set the timeline."],

@@ -1,4 +1,6 @@
 ---
+date: "2026-12-11"
+updated: "2026-12-17"
 title: What Building ThreatLens Taught Me About Securing Agentic AI
 github: https://github.com/millie-altman/threat-lens
 category: AI Security Research

@@ -1,4 +1,6 @@
 ---
+date: "2026-12-15"
+updated: "2026-12-15"
 title: "Phishing URL Analyzer Field Notes"
 description: "Rule-based URL risk scoring in three versions, with its known false positives."
 category: The Intelligence Collection

@@ -1,4 +1,6 @@
 ---
+date: "2026-12-11"
+updated: "2026-12-17"
 title: "Building ThreatLens v0.1.0"
 description: A security-first cyber threat intelligence workbench for collecting public intelligence, drafting cited research, and reviewing articles before export.
 github: https://github.com/millie-altman/threat-lens

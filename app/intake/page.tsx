@@ -1,14 +1,16 @@
-﻿import type { Metadata } from "next";
+﻿import { pageMetadata } from "@/app/pageMetadata";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import IntakeForm from "./IntakeForm";
 import "../connect/connect.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Service Intake",
+  description:
+    "Already purchased a service? Learn which email address to use and how to share links that Millie can open without a password to begin reviewing your materials.",
   alternates: { canonical: "/intake" },
   robots: { index: false, follow: false },
-};
+});
 
 export default function IntakePage() {
   return (

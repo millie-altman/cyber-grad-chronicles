@@ -6,7 +6,8 @@ type: Operational Resilience Analysis
 difficulty: Beginner
 description: What reported Brev credential exposure, a Microsoft 365 outage, and the FAA's SMART rollout reveal about operational resilience, digital trust, and responsible AI adoption.
 image: /images/research/ai-security/when-systems-falter.png
-lastUpdated: November 16, 2026
+date: "2026-11-16"
+updated: "2026-11-16"
 quickStart:
   - Operational Resilience
   - Cloud Security

@@ -7,7 +7,8 @@ type: Ransomware Analysis
 difficulty: Intermediate
 description: A ransomware-as-a-service operation known for Rust-based payloads, aggressive extortion, and identity-focused intrusion paths.
 image: /images/research/threat-intelligence/blackcat-alphv.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - CTI Focus
   - Ransomware

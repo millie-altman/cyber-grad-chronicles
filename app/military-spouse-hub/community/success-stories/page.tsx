@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import LocalBanner from "../../../components/layout/Navbar";
 import Footer from "../../../components/layout/Footer";
 import Link from "next/link";
 import "../../military-spouse-hub.css";
 import "../community.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Military Spouse Success Stories",
+  description:
+    "Military spouses can explore examples of progress in education, remote work, and career changes and find questions to help them reflect on their own stories.",
   alternates: { canonical: "/military-spouse-hub/community/success-stories" },
-};
+});
 
 const storyCategories = [
   {

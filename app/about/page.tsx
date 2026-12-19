@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import FounderJourney from "./FounderJourney";
 import "./about.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About the Founder",
   description:
     "Meet Millie Altman, founder of Cyber Grad Chronicles, and follow her work in cybersecurity education, threat intelligence, and AI security.",
   alternates: { canonical: "/about" },
-};
+});
 
 const evolution = [
   {

@@ -1,8 +1,15 @@
+import { pageMetadata } from "@/app/pageMetadata";
 import { ArrowDownToLine, BookOpen, Lightbulb, MessageCircleHeart, Sparkles } from "lucide-react";
 import Link from "next/link";
 import LocalBanner from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import "../../home.css";
+
+export const metadata = pageMetadata({
+  title: "My Journey Rewards",
+  description:
+    "Signed-in job seekers can compare resume templates for general, federal, and role-specific applications and learn which format fits their next job search.",
+});
 
 const resumeTemplates = [
   { title: "Baseline Resume Template", description: "A clean starting point for organizing your experience, skills, projects, and education.", href: "/downloads/rewards/01-Baseline-Resume-Template.docx" },

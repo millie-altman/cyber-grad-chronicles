@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import Navbar from "../../../components/layout/Navbar";
 import Footer from "../../../components/layout/Footer";
 import "../../military-spouse-hub.css";
 import "../career.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "LinkedIn for Military Spouses",
+  description:
+    "Military spouses can learn how to explain relocations and career changes on LinkedIn and show recruiters how their experience fits a target role.",
   alternates: { canonical: "/military-spouse-hub/career/linkedin" },
-};
+});
 
 const linkedinSections = [
   {

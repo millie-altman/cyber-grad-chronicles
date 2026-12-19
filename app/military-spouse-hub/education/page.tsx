@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Navbar from "../../components/layout/Navbar";
 import Footer from "../../components/layout/Footer";
 import Link from "next/link";
 import "../military-spouse-hub.css";
 import "./education.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Military Spouse Education Resources",
+  description:
+    "Military spouses planning their education can explore scholarships, online learning platforms, and certifications to find options that fit their career goals.",
   alternates: { canonical: "/military-spouse-hub/education" },
-};
+});
 
 const educationSections = [
   {

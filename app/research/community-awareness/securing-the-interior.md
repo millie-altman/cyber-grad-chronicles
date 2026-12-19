@@ -7,7 +7,8 @@ type: Community Awareness Brief
 difficulty: Beginner
 description: A community-first look at scam patterns, cyber awareness, and digital safety in Interior Alaska.
 image: /images/research/community-awareness/securing-the-interior.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Alaska
   - Community Cybersecurity

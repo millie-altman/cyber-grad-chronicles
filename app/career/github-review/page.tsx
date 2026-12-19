@@ -1,12 +1,12 @@
-﻿import type { Metadata } from "next";
+﻿import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import CareerCheckout from "../../components/career/CareerCheckout";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "GitHub Review",
   alternates: { canonical: "/career/github-review" },
   description: "Get feedback on your GitHub profile and up to five priority repositories.",
-};
+});
 
 export default function GitHubReviewPage() {
   return (

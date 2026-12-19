@@ -1,4 +1,6 @@
 ---
+date: "2026-12-15"
+updated: "2026-12-15"
 title: "Agentic SOC Analyst Engineering Journal"
 description: "A planned human-supervised alert investigation assistant. Design only."
 category: The Intelligence Collection

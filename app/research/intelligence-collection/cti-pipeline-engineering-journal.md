@@ -1,4 +1,6 @@
 ---
+date: "2026-12-15"
+updated: "2026-12-15"
 title: "AI-Assisted CTI Pipeline Engineering Journal"
 description: "A scaffold for ingesting open threat feeds with traceable AI triage."
 category: The Intelligence Collection

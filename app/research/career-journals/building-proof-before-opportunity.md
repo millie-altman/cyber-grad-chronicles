@@ -7,7 +7,8 @@ type: Career Reflection
 difficulty: Beginner
 description: Why I stopped waiting to be chosen and started building visible evidence through labs, projects, research, and public work.
 image: /images/research/career-field-notes/building-proof-before-opportunity.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Career Prep
   - Portfolio Building

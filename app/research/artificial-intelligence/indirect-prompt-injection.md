@@ -6,7 +6,8 @@ originalTitle: Indirect Prompt Injection
 type: Agentic AI Security Research
 difficulty: Intermediate
 description: A study of malicious instructions in retrieved documents, tool responses, and agent memory, with a proposed synthetic-data defense lab.
-lastUpdated: September 28, 2026
+date: "2026-09-28"
+updated: "2026-09-28"
 quickStart:
   - Agentic AI
   - Indirect Prompt Injection

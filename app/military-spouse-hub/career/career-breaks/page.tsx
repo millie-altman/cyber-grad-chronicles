@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/app/pageMetadata";
 import Link from "next/link";
 import Navbar from "../../../components/layout/Navbar";
 import Footer from "../../../components/layout/Footer";
 import "../../military-spouse-hub.css";
 import "../career.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  title: "Military Spouse Career Breaks",
+  description:
+    "Military spouses returning to work can learn how to discuss gaps caused by relocation or caregiving and identify evidence of growth during a career break.",
   alternates: { canonical: "/military-spouse-hub/career/career-breaks" },
-};
+});
 
 const careerBreakReasons = [
   "Relocation / PCS moves",

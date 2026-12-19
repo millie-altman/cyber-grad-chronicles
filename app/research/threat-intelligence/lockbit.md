@@ -7,7 +7,8 @@ type: Ransomware Analysis
 difficulty: Intermediate
 description: A ransomware operation known for its affiliate model, rapid encryption, public leak sites, and widespread enterprise targeting.
 image: /images/research/threat-intelligence/lockbit.png
-lastUpdated: July 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - CTI Focus
   - Ransomware

@@ -7,7 +7,8 @@ type: Career Reflection
 difficulty: Beginner
 description: A reflection on landing my first professional IT role in Fairbanks, moving from portfolio proof into a real technology environment, and realizing that getting the opportunity was only the beginning.
 image: /images/research/career-journal/opportunity-finally-came.png
-lastUpdated: August 2026
+date: "2026-08-15"
+updated: "2026-08-15"
 quickStart:
   - Career Reflection
   - IT Operations
