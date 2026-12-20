@@ -9,8 +9,11 @@ type: Engineering Journal
 spineTitle: Job Search Agent
 archiveOrder: 15
 tags: ["Experiments", "specification"]
-related: ["collection-index"]
+related: ["collection-index", "path-lens-engineering-journal"]
+github: https://github.com/millie-altman/path-lens
 ---
+> **Update:** This specification is now being built as [Path Lens](/research/path-lens-engineering-journal).
+
 ## 1. Abstract
 JobPilot (working name) is a local agent designed to find remote jobs, score fit, tailor a resume and prepare applications for human approval. **Specification only.**
 

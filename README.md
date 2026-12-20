@@ -1,5 +1,7 @@
 # Cyber Grad Chronicles
 
+> 📖 **Write-up on Cyber Grad Chronicles:** [Cyber Grad Chronicles Engineering Journal](https://cybergradchronicles.com/research/cyber-grad-chronicles-engineering-journal)
+
 A cybersecurity education, research and career platform, built and run by Millie Altman.
 
 **Live site:** [cybergradchronicles.com](https://cybergradchronicles.com)
