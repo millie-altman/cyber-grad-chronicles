@@ -34,7 +34,8 @@ export const faqCategories = [
       {
         question: "Will you work with international clients?",
         answer:
-          "International availability, payment support, tax requirements, and service limitations will be confirmed before launch. Career expectations and document standards can vary by country, so clients should identify the location and job market they are targeting.",
+          "Yes. Career reviews are written and delivered by email, so they work from anywhere, and Stripe checkout is in US dollars. Website and custom projects for clients outside the US start with a free call to confirm fit. Career expectations and document standards vary by country, so tell me the location and job market you are targeting on your intake form.",
+        link: { href: "/connect", label: "Book a free call" },
       },
     ],
   },
@@ -68,7 +69,7 @@ export const faqCategories = [
       {
         question: "Can I create a custom package?",
         answer:
-          "Custom packages may be considered after launch, depending on workload, service compatibility, and the materials involved. Standard bundles will remain the simplest and most affordable way to combine services.",
+          "Standard bundles are the simplest and most affordable way to combine career services. If you need a different combination, ask through the Connect page before purchasing and I'll tell you whether it's possible.",
       },
       {
         question: "Can I replace one service inside a bundle?",
@@ -200,7 +201,7 @@ export const faqCategories = [
       {
         question: "Can you review a private GitHub repository?",
         answer:
-          "Repositories must be accessible without sharing passwords, tokens, private keys, or confidential credentials. Public links are preferred. Secure alternatives may be evaluated before launch.",
+          "Repositories must be accessible without sharing passwords, tokens, private keys, or confidential credentials. Public links are preferred. For private repositories, ask through the Connect page before purchasing.",
       },
     ],
   },
@@ -253,12 +254,13 @@ export const faqCategories = [
     eyebrow: "07",
     title: "Process and Deliverables",
     description:
-      "Learn how submissions, reviews, reports, rewrites, and final materials will be handled.",
+      "Learn how submissions, reviews, reports, rewrites, and final materials are handled.",
     questions: [
       {
         question: "How will I submit my materials?",
         answer:
-          "After purchase, complete the intake form at /intake with your target role and a shareable resume link. Remove sensitive details before sharing your documents.",
+          "After purchase, complete the intake form with your target role and a shareable resume link. Remove sensitive details before sharing your documents.",
+        link: { href: "/intake", label: "Go to the intake form" },
       },
       {
         question: "What will I receive?",
@@ -268,12 +270,13 @@ export const faqCategories = [
       {
         question: "How long will the process take?",
         answer:
-          "Turnaround times will be published before launch and may vary by service complexity, bundle size, workload, and whether all required information was submitted correctly.",
+          "Career reviews, rewrites and interview guides are emailed within 10 business days of a complete intake form. Website timelines are set in the written scope agreed at kickoff. If career deliverables arrive more than 5 business days late, you can choose a full refund.",
+        link: { href: "/terms", label: "Read the Terms of Service" },
       },
       {
         question: "When does the turnaround period begin?",
         answer:
-          "The turnaround period should begin after payment is completed and all required materials have been received. Incomplete submissions may delay the start of the review.",
+          "The 10-business-day turnaround begins once payment is complete and your intake form has everything needed. Incomplete submissions delay the start of the review.",
       },
       {
         question: "Will you contact me with questions?",
@@ -283,12 +286,13 @@ export const faqCategories = [
       {
         question: "How will completed materials be delivered?",
         answer:
-          "The final delivery method will be confirmed before launch. The goal is to use a secure system that supports document delivery without exposing private information.",
+          "Written deliverables are emailed to the address you used at checkout. Website projects are delivered to your own domain and hosting accounts.",
+        link: { href: "/terms", label: "Read the Terms of Service" },
       },
       {
         question: "Can I submit updated materials after the review begins?",
         answer:
-          "Major changes submitted after work begins may require additional time or a separate service. Final policies will explain when small corrections can be accepted.",
+          "Small corrections, like a fixed date or updated link, are fine before delivery; send them through the Connect page. Major changes after work begins, such as a different target role, may require additional time or a separate purchase.",
       },
     ],
   },
@@ -302,7 +306,8 @@ export const faqCategories = [
       {
         question: "Are revisions included?",
         answer:
-          "Revision terms will be finalized before launch and may vary by service. Resume Rewrites may include a limited correction or revision period, while review services primarily provide feedback for the client to implement.",
+          "Yes. Career services include one round of follow-up questions or revisions if you reply within 14 days of delivery. Website packages include 2 rounds of revisions; additional rounds are billed at $50/hr.",
+        link: { href: "/refund-policy", label: "Read the Refund Policy" },
       },
       {
         question: "What counts as a correction?",
@@ -317,7 +322,7 @@ export const faqCategories = [
       {
         question: "Can I ask follow-up questions?",
         answer:
-          "A limited follow-up period may be included so clients can clarify recommendations. Exact limits and response windows will be published before launch.",
+          "Yes. You can send one round of follow-up questions within 14 days of delivery to clarify any recommendation.",
       },
       {
         question: "Do you provide ongoing career coaching?",
@@ -361,17 +366,20 @@ export const faqCategories = [
       {
         question: "Will my information be shared?",
         answer:
-          "Privacy, retention, storage, and deletion policies will be published before launch. Client materials should not be used publicly, shared as examples, or included in testimonials without explicit permission.",
+          "No. Your resume, profiles and project details are kept confidential and used only to deliver your service. Your materials, name or results are never used in content, on stream, or as a testimonial without your written permission, and anything shared with permission is anonymized.",
+        link: { href: "/terms", label: "Read the Terms of Service" },
       },
       {
         question: "How long will files be retained?",
         answer:
-          "A formal retention and deletion policy will be established before accepting client materials. Files should only be retained for the period necessary to complete the service and resolve approved follow-up requests.",
+          "Client files are deleted 12 months after delivery, or sooner if you ask.",
+        link: { href: "/terms", label: "Read the Terms of Service" },
       },
       {
         question: "Will you use my documents to train AI systems?",
         answer:
-          "A clear policy regarding AI-assisted tools, document handling, and third-party processing will be published before launch. Clients should be informed before their materials are processed through any external system.",
+          "No. I may use AI tools that run locally on my own computers to help draft feedback, but your documents aren't sent to outside AI services without your consent, and every deliverable is reviewed and finalized by me.",
+        link: { href: "/terms", label: "Read the Terms of Service" },
       },
     ],
   },
@@ -380,42 +388,46 @@ export const faqCategories = [
     eyebrow: "10",
     title: "Payment, Cancellations, and Refunds",
     description:
-      "Review the policies that will govern purchases, cancellations, missed deadlines, and service eligibility.",
+      "Review the policies that govern purchases, cancellations, missed deadlines, and service eligibility.",
     questions: [
       {
         question: "How will payment work?",
         answer:
-          "Use the Buy button to check out through Stripe. For custom website packages, book a free call first. Payment details should never be submitted through an unsecured form, email, message, or document upload.",
+          "Career services, the Cyber Portfolio Site and Website Starter are paid through Stripe checkout. Website Pro, both Workflows packages and custom AI or app projects start with a free call and are invoiced through Stripe. Never send payment details through a form, email, message, or document upload.",
       },
       {
         question: "When is payment required?",
         answer:
-          "Payment will generally be required before work begins. The service timeline should not start until payment and all required materials have been received.",
+          "Career services are paid in full at checkout. Website Pro, both Workflows packages and custom AI or app projects are invoiced as a 50% deposit to begin and 50% at launch, with invoices due within 7 days. No timeline starts until payment and required materials are received.",
       },
       {
         question: "Will refunds be available?",
         answer:
-          "A formal refund policy will be published before launch. Refund eligibility may depend on whether work has started, whether materials were submitted, and whether the client meets the service requirements.",
+          "Yes. Every service gets a full refund until work begins. For career services, that means before you submit your intake form; after that and before delivery, the refund is 50%. Website and custom development projects are fully refundable before the kickoff call.",
+        link: { href: "/refund-policy", label: "Read the full Refund Policy" },
       },
       {
         question: "Can I cancel after purchasing?",
         answer:
-          "Cancellation terms will be explained before purchase. Once substantial review, writing, research, or preparation work has begun, full refunds may no longer be available.",
+          "Yes. Cancel before you submit your intake form (career services) or before the kickoff call (website and custom projects) for a full refund. The Website Care Plan can be cancelled any time from the customer portal and stays active until the end of the paid period.",
+        link: { href: "/refund-policy", label: "Read the full Refund Policy" },
       },
       {
         question: "What happens if I never submit my materials?",
         answer:
-          "Orders may expire after a defined submission period. The expiration, reminder, credit, and refund terms will be listed in the final service policy.",
+          "If you don't submit your intake form within 6 months of purchase, contact me and you'll be refunded in full.",
+        link: { href: "/refund-policy", label: "Read the Refund Policy" },
       },
       {
         question: "What if my interview happens before the guide is ready?",
         answer:
-          "Clients are responsible for checking published turnaround times before purchasing. Rush availability, if offered, will be listed separately and cannot be guaranteed.",
+          "Interview guides are delivered within 10 business days of a complete intake form, so please purchase with that window in mind. If your interview is sooner, ask through the Connect page before buying and I'll tell you honestly whether it's possible.",
+        link: { href: "/connect", label: "Ask before you buy" },
       },
       {
         question: "Are prices final?",
         answer:
-          "Prices may change. The final amount shown at checkout will govern the purchase.",
+          "Prices can change, but the price you paid at checkout is the price you pay. Custom projects are billed at the price in your written scope.",
       },
     ],
   },

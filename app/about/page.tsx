@@ -54,6 +54,7 @@ export default function AboutPage() {
               </p>
               <div className="about-actions">
                 <Link href="/credentials" className="about-primary">View credentials</Link>
+                <Link href="/services/ai-development">Hire me for AI &amp; web development <span aria-hidden="true">&rarr;</span></Link>
                 <Link href="/connect">Connect with me <span aria-hidden="true">&rarr;</span></Link>
               </div>
             </div>

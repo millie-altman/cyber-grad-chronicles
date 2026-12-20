@@ -95,7 +95,7 @@ export default function Footer() {
           <p>© 2026 Cyber Grad Chronicles · Built by Millie Altman</p>
           <p>
             <Link href="/terms">Terms of Service</Link>
-            {" ? "}
+            {" · "}
             <Link href="/refund-policy">Refund Policy</Link>
           </p>
           {portal && <p><a href={portal}>Manage your subscription</a></p>}

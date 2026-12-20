@@ -41,6 +41,10 @@ export default function ServicesPage() {
       <Navbar />
       <main className="page-shell service-catalog">
         <h1>Services</h1>
+        <p className="services-crosslink">
+          Looking for a custom AI application, automation or web app?{" "}
+          <Link href="/services/ai-development">See AI &amp; web development <span aria-hidden="true">&rarr;</span></Link>
+        </p>
         <section id="reviews">
           <h2>Career Reviews</h2>
           <Cards items={reviews} />
@@ -66,10 +70,13 @@ export default function ServicesPage() {
           {faqCategories.map(category => (
             <details key={category.id} id={category.id}>
               <summary>{category.title}</summary>
-              {category.questions.map(({ question, answer }) => (
+              {category.questions.map(({ question, answer, link }) => (
                 <div key={question}>
                   <h3>{question}</h3>
-                  <p>{answer}</p>
+                  <p>
+                    {answer}
+                    {link && <> <Link href={link.href}>{link.label}</Link></>}
+                  </p>
                 </div>
               ))}
             </details>
