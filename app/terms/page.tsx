@@ -13,7 +13,7 @@ export default function TermsofService() {
   return (
     <PolicyPage>
       <h1>Terms of Service</h1>
-      <p><em>Last updated: December 19, 2026</em></p>
+      <p><em>Last updated: December 20, 2026</em></p>
       <p>These terms apply to every purchase from Cyber Grad Chronicles and to use of cybergradchronicles.com. By buying a service, you agree to them.</p>
       <h2>1. Who we are</h2>
       <p>Cyber Grad Chronicles is operated by Millie Altman &amp; Cyber Grad Chronicles LLC, based in Wisconsin, USA. Contact us through <Link href="/connect">cybergradchronicles.com/connect</Link>.</p>
@@ -25,12 +25,19 @@ export default function TermsofService() {
         <li>Written deliverables are emailed within 10 business days of a complete intake form.</li>
         <li>Each review covers one target role. Reviewing for a different role is a separate purchase.</li>
         <li>Reviews are written guidance. They don&apos;t include a live call unless the service says so.</li>
+        <li><strong>Changes after you submit:</strong> small corrections, like a fixed date or an updated link, are accepted any time before delivery. Major changes after work begins, such as a different target role, may need extra time or a separate purchase.</li>
+        <li><strong>Follow-up:</strong> you can send one round of follow-up questions or revision requests within 14 days of delivery.</li>
+        <li><strong>Rush requests:</strong> rush delivery isn&apos;t a standard option. If you have a deadline sooner than the turnaround, ask through the Connect page before buying.</li>
+        <li><strong>Clients outside the US:</strong> career services are available internationally. Prices are in US dollars, and you&apos;re responsible for any currency conversion or bank fees.</li>
       </ul>
-      <h2>4. How website projects work</h2>
+      <h2>4. How website and custom development projects work</h2>
+      <p>This section covers the website packages and custom work quoted after a scoping call, including AI assistants, automations and web applications. Projects for clients outside the US start with a free call to confirm fit.</p>
       <ul>
         <li><strong>Scope:</strong> each project is defined by the package you buy and a written scope agreed at kickoff. Work outside that scope is quoted separately before it starts.</li>
-        <li><strong>Payment:</strong> larger packages are invoiced as a 50% deposit to begin and 50% at launch. Invoices are due within 7 days.</li>
-        <li><strong>Revisions:</strong> each package includes 2 rounds of revisions. Additional rounds are billed at $50/hr.</li>
+        <li><strong>Payment:</strong> the Cyber Portfolio Site and Website Starter are paid at checkout. Website Pro, both Workflows packages and custom projects are invoiced through Stripe as a 50% deposit to begin and 50% at launch. Invoices are due within 7 days.</li>
+        <li><strong>Revisions:</strong> each package and custom project includes 2 rounds of revisions. Additional rounds are billed at $50/hr.</li>
+        <li><strong>Bug fixes:</strong> bugs reported within 30 days of launch are fixed free of charge.</li>
+        <li><strong>AI features:</strong> projects with AI include a written threat model and setup notes. AI features don&apos;t get privileged actions, like sending, deleting or spending, without a human approval step unless you request it in writing. AI accounts and API keys are set up in your name, so you keep control of usage and cost.</li>
         <li><strong>Your content:</strong> you provide text, images, logos and account access on time. Delays on your side move the timeline.</li>
         <li><strong>Third-party costs:</strong> domain names, hosting above free tiers, paid plugins, email services and AI API usage are paid by you, directly to those providers, unless agreed otherwise in writing.</li>
         <li><strong>Ownership:</strong> once you&apos;ve paid in full, the finished website and its content are yours. Cyber Grad Chronicles keeps the right to reuse its own general code, templates and tools, and may show your site in its portfolio unless you opt out in writing.</li>

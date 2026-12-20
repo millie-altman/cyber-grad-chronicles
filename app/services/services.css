@@ -46,3 +46,5 @@
 @media (max-width: 660px) {
   .offer-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
 }
+.services-crosslink { margin-top: 0.75rem; }
+.services-crosslink a { color: var(--accent-light); text-decoration: underline; }

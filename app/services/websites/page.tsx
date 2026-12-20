@@ -108,8 +108,10 @@ export default function WebsiteServicesPage() {
           </details>
           <div id="refund-policy">
             <h3>Website project refund policy</h3>
-            <p>Website project deposits are non-refundable once work begins.
-              For other refund questions, <Link href="/connect">contact me</Link>.</p>
+            <p>You get a full refund before the kickoff call. After kickoff, the deposit
+              is non-refundable, and bugs reported within 30 days of launch are fixed free.
+              Read the full <Link href="/refund-policy">Refund Policy</Link>, or{" "}
+              <Link href="/connect">contact me</Link> with questions.</p>
           </div>
         </section>
       </main>

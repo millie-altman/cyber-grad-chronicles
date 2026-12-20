@@ -13,7 +13,7 @@ export default function RefundPolicy() {
   return (
     <PolicyPage>
       <h1>Refund Policy</h1>
-      <p><em>Last updated: December 19, 2026</em></p>
+      <p><em>Last updated: December 20, 2026</em></p>
       <p>You can get a full refund on any service until work begins. After that, refunds depend on the service, as set out below. To ask for a refund, send a message through <Link href="/connect">cybergradchronicles.com/connect</Link> with your name and order receipt. Approved refunds go back to your original payment method within 5–10 business days.</p>
       <h2>Career services and bundles</h2>
       <p>This covers the Foundation Bundle, Career Presence Bundle, Complete Career Review, Resume Review, Resume Rewrite, LinkedIn Review, GitHub Review, Portfolio Review and Interview Prep Guide.</p>
@@ -25,8 +25,8 @@ export default function RefundPolicy() {
         <li><strong>Unused purchases:</strong> if you don&apos;t submit your intake form within 6 months of purchase, contact us and we&apos;ll refund you in full.</li>
         <li><strong>Discount codes:</strong> purchases made with a discount code, including FOUNDING50, follow the same rules. Refunds are for the amount you actually paid.</li>
       </ul>
-      <h2>Website projects</h2>
-      <p>This covers the Cyber Portfolio Site, Website Starter, Website Pro, Website + Workflows, and Website + Workflows + AI.</p>
+      <h2>Website and custom development projects</h2>
+      <p>This covers the Cyber Portfolio Site, Website Starter, Website Pro, Website + Workflows, Website + Workflows + AI, and custom AI, automation and web application projects quoted after a scoping call.</p>
       <ul>
         <li><strong>Before the kickoff call:</strong> full refund of anything you&apos;ve paid.</li>
         <li><strong>After kickoff:</strong> the deposit (50% for invoiced projects), or 50% of the price for the Cyber Portfolio Site and Website Starter, is non-refundable. It covers planning, design and build time already committed to your project.</li>

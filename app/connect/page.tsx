@@ -24,6 +24,7 @@ export default function ConnectPage() {
               <option value="" disabled>Select a topic</option>
               <option>Career review</option>
               <option>Website project</option>
+              <option>AI application or automation</option>
               <option>General question</option>
             </select>
           </label>
