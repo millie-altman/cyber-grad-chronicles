@@ -31,28 +31,28 @@ const startingPoints = [
     title: "I Need a Job",
     description:
       "Find spouse-friendly job boards, fellowships, federal roles, remote jobs, and cyber career paths.",
-    href: "/career/job-boards",
+    href: "/military-spouse-hub/career/job-boards",
     icon: "✦",
   },
   {
     title: "I’m Relocating Soon",
     description:
       "Use the relocation survival kit to keep your career moving through PCS and transitions.",
-    href: "/career/relocation-survival-kit",
+    href: "/military-spouse-hub/career/relocation-survival-kit",
     icon: "⌖",
   },
   {
     title: "I’m Worried About Scams",
     description:
       "Learn how to spot fake remote jobs, fake recruiters, and equipment scams.",
-    href: "/career/remote-red-flags",
+    href: "/military-spouse-hub/career/remote-red-flags",
     icon: "⚠",
   },
   {
     title: "I Don’t Know My Path Yet",
     description:
       "Use AI prompts, career pivots, and self-discovery tools to explore options.",
-    href: "/career/ai-tools",
+    href: "/military-spouse-hub/career/ai-tools",
     icon: "◇",
   },
 ];

@@ -202,7 +202,7 @@ export default function RemoteRedFlagsPage() {
               </Link>
 
               <Link
-                href="/career/job-boards"
+                href="/military-spouse-hub/career/job-boards"
                 className="msh-button"
               >
                 Safer Job Boards →
@@ -246,7 +246,7 @@ export default function RemoteRedFlagsPage() {
           </div>
 
           <Link
-            href="/career/job-boards"
+            href="/military-spouse-hub/career/job-boards"
             className="msh-button"
           >
             Safer Boards →
@@ -324,7 +324,7 @@ export default function RemoteRedFlagsPage() {
           </div>
 
           <Link
-            href="/career/job-boards"
+            href="/military-spouse-hub/career/job-boards"
             className="msh-button"
           >
             Safer Job Boards →
@@ -339,7 +339,7 @@ export default function RemoteRedFlagsPage() {
 
           <div className="career-featured-grid">
             <Link
-              href="/career/job-boards"
+              href="/military-spouse-hub/career/job-boards"
               className="career-featured-card"
             >
               <h3>Job Boards</h3>
@@ -348,7 +348,7 @@ export default function RemoteRedFlagsPage() {
             </Link>
 
             <Link
-              href="/career/resume-review"
+              href="/military-spouse-hub/career/resume"
               className="career-featured-card"
             >
               <h3>Resume Resources</h3>
@@ -357,7 +357,7 @@ export default function RemoteRedFlagsPage() {
             </Link>
 
             <Link
-              href="/career/relocation-survival-kit"
+              href="/military-spouse-hub/career/relocation-survival-kit"
               className="career-featured-card"
             >
               <h3>Relocation Survival Kit</h3>

@@ -112,6 +112,28 @@
   text-transform: uppercase;
 }
 
+.msh-tall-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.msh-tall-card a:hover,
+.msh-tall-card li a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.msh-tall-card a:focus-visible,
+.msh-keep-going a:focus-visible {
+  outline: 2px solid var(--msh-gold-light);
+  outline-offset: 4px;
+}
+
+.msh-keep-going {
+  align-items: center;
+  justify-content: center;
+}
+
 /* FEATURE BAND */
 
 .msh-feature-band {
@@ -255,4 +277,57 @@
   .msh-hero-right {
     min-height: 360px;
   }
+}
+
+/* CYBERSECURITY GUIDE */
+
+.msh-pillar {
+  max-width: calc(70ch + 2.5rem);
+  margin: 0 auto;
+  padding: 4rem 1.25rem 0;
+  color: var(--msh-text);
+}
+
+.msh-pillar ul {
+  list-style: disc;
+}
+
+.msh-pillar ol {
+  list-style: decimal;
+}
+
+.msh-pillar :is(ul, ol) {
+  padding-left: 1.25rem;
+}
+
+.msh-pillar section {
+  margin-top: 2.5rem;
+}
+
+.msh-pillar section h2 {
+  scroll-margin-top: 6rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+}
+
+.msh-pillar h3 {
+  margin-top: 1.5rem;
+}
+
+.msh-pillar section p,
+.msh-pillar section li {
+  margin-top: 0.75rem;
+  color: var(--msh-muted);
+  line-height: 1.8;
+}
+
+.msh-pillar a {
+  color: var(--msh-gold-light);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.msh-pillar a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }

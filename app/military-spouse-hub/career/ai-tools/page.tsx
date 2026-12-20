@@ -315,7 +315,7 @@ export function AIToolsPage({ includeSiteChrome = true }: { includeSiteChrome?: 
               </Link>
 
               <Link
-                href="/career/resume-review"
+                href="/military-spouse-hub/career/resume"
                 className="msh-button"
               >
                 Resume Resources →
@@ -358,7 +358,7 @@ export function AIToolsPage({ includeSiteChrome = true }: { includeSiteChrome?: 
           </div>
 
           <Link
-            href="/career/interview-prep"
+            href="/military-spouse-hub/career/interview-prep"
             className="msh-button"
           >
             Interview Prep →
@@ -416,7 +416,7 @@ export function AIToolsPage({ includeSiteChrome = true }: { includeSiteChrome?: 
           </div>
 
           <Link
-            href="/career/resume-review"
+            href="/military-spouse-hub/career/resume"
             className="msh-button"
           >
             Resume Resources →

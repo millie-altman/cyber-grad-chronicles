@@ -155,7 +155,7 @@ export default function FederalJobsPage() {
               </Link>
 
               <Link
-                href="/career/resume-review"
+                href="/military-spouse-hub/career/resume"
                 className="msh-button"
               >
                 Resume Help →
@@ -201,7 +201,7 @@ export default function FederalJobsPage() {
           </div>
 
           <Link
-            href="/career/resume-review"
+            href="/military-spouse-hub/career/resume"
             className="msh-button"
           >
             Federal Resume Help →
@@ -278,7 +278,7 @@ export default function FederalJobsPage() {
           </div>
 
           <Link
-            href="/career/job-boards"
+            href="/military-spouse-hub/career/job-boards"
             className="msh-button"
           >
             Job Boards →
@@ -293,7 +293,7 @@ export default function FederalJobsPage() {
 
           <div className="career-featured-grid">
             <Link
-              href="/career/resume-review"
+              href="/military-spouse-hub/career/resume"
               className="career-featured-card"
             >
               <h3>Resume Resources</h3>
@@ -302,7 +302,7 @@ export default function FederalJobsPage() {
             </Link>
 
             <Link
-              href="/career/job-boards"
+              href="/military-spouse-hub/career/job-boards"
               className="career-featured-card"
             >
               <h3>Job Boards</h3>
@@ -311,7 +311,7 @@ export default function FederalJobsPage() {
             </Link>
 
             <Link
-              href="/career/interview-prep"
+              href="/military-spouse-hub/career/interview-prep"
               className="career-featured-card"
             >
               <h3>Interview Prep</h3>

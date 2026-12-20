@@ -118,7 +118,7 @@ export default function ResumePage() {
               </Link>
 
               <Link
-                href="/career/linkedin"
+                href="/military-spouse-hub/career/linkedin"
                 className="msh-button"
               >
                 LinkedIn Tips →
@@ -188,7 +188,7 @@ export default function ResumePage() {
           </div>
 
           <Link
-            href="/career/ai-tools"
+            href="/military-spouse-hub/career/ai-tools"
             className="msh-button"
           >
             Use AI Career Tools →
@@ -222,7 +222,7 @@ export default function ResumePage() {
           </div>
 
           <Link
-            href="/career/linkedin"
+            href="/military-spouse-hub/career/linkedin"
             className="msh-button"
           >
             LinkedIn Tips →
@@ -237,7 +237,7 @@ export default function ResumePage() {
 
           <div className="career-featured-grid">
             <Link
-              href="/career/linkedin"
+              href="/military-spouse-hub/career/linkedin"
               className="career-featured-card"
             >
               <h3>LinkedIn Optimization</h3>
@@ -246,7 +246,7 @@ export default function ResumePage() {
             </Link>
 
             <Link
-              href="/career/job-boards"
+              href="/military-spouse-hub/career/job-boards"
               className="career-featured-card"
             >
               <h3>Job Boards</h3>
@@ -255,7 +255,7 @@ export default function ResumePage() {
             </Link>
 
             <Link
-              href="/career/interview-prep"
+              href="/military-spouse-hub/career/interview-prep"
               className="career-featured-card"
             >
               <h3>Interview Prep</h3>

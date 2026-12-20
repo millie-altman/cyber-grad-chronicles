@@ -103,10 +103,10 @@ export default function HomePage() {
               <p>Get focused support for communicating your skills, experience, projects, and professional direction.</p>
             </div>
             <div className="cg-career-feature-services">
-              <Link href="/career/resume-review"><span>01</span>Resume Review</Link>
+              <Link href="/military-spouse-hub/career/resume"><span>01</span>Resume Review</Link>
               <Link href="/career/linkedin-review"><span>03</span>LinkedIn Review</Link>
               <Link href="/career/portfolio-review"><span>05</span>Portfolio Review</Link>
-              <Link href="/career/interview-prep"><span>06</span>Interview Preparation</Link>
+              <Link href="/military-spouse-hub/career/interview-prep"><span>06</span>Interview Preparation</Link>
             </div>
           </div>
           <div className="cg-buttons">

@@ -76,7 +76,7 @@ export default function SuccessStoriesPage() {
               Proof that progress <span>is not linear.</span>
             </h1>
 
-            <h2>Real stories from nontraditional paths.</h2>
+            <h2>What these journeys can look like</h2>
 
             <p>
               This space exists for military spouse pivots, education wins,
@@ -90,7 +90,7 @@ export default function SuccessStoriesPage() {
               </Link>
 
               <Link href="/connect" className="msh-button secondary">
-                Share Your Story
+                Share your story
               </Link>
             </div>
           </div>
@@ -121,6 +121,7 @@ export default function SuccessStoriesPage() {
           <div className="msh-section-heading centered">
             <p className="msh-eyebrow">Featured Stories</p>
             <h2>Snapshots of resilience.</h2>
+            <p>These three example paths do not describe specific people.</p>
           </div>
 
           <div className="community-journal-grid">

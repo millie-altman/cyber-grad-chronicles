@@ -85,14 +85,14 @@ export default function CareerBreaksPage() {
 
             <div className="msh-hero-actions">
               <Link
-                href="/career/linkedin"
+                href="/military-spouse-hub/career/linkedin"
                 className="msh-button"
               >
                 LinkedIn Tips →
               </Link>
 
               <Link
-                href="/career/resume-review"
+                href="/military-spouse-hub/career/resume"
                 className="msh-button"
               >
                 Resume Help →
@@ -114,7 +114,7 @@ export default function CareerBreaksPage() {
           </div>
 
           <Link
-            href="/career/ai-tools"
+            href="/military-spouse-hub/career/ai-tools"
             className="msh-button"
           >
             Reframe with AI →
@@ -191,7 +191,7 @@ export default function CareerBreaksPage() {
           </div>
 
           <Link
-            href="/career/interview-prep"
+            href="/military-spouse-hub/career/interview-prep"
             className="msh-button"
           >
             Interview Prep →
@@ -206,7 +206,7 @@ export default function CareerBreaksPage() {
 
           <div className="career-featured-grid">
             <Link
-              href="/career/resume-review"
+              href="/military-spouse-hub/career/resume"
               className="career-featured-card"
             >
               <h3>Resume Resources</h3>
@@ -215,7 +215,7 @@ export default function CareerBreaksPage() {
             </Link>
 
             <Link
-              href="/career/linkedin"
+              href="/military-spouse-hub/career/linkedin"
               className="career-featured-card"
             >
               <h3>LinkedIn Optimization</h3>
@@ -224,7 +224,7 @@ export default function CareerBreaksPage() {
             </Link>
 
             <Link
-              href="/career/ai-tools"
+              href="/military-spouse-hub/career/ai-tools"
               className="career-featured-card"
             >
               <h3>AI Career Tools</h3>

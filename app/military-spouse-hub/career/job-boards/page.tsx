@@ -133,7 +133,7 @@ export default function JobBoardsPage() {
               </Link>
 
               <Link
-                href="/career/resume-review"
+                href="/military-spouse-hub/career/resume"
                 className="msh-button"
               >
                 Resume Help →
@@ -208,7 +208,7 @@ export default function JobBoardsPage() {
           </div>
 
           <Link
-            href="/career/resume-review"
+            href="/military-spouse-hub/career/resume"
             className="msh-button"
           >
             Resume Help →
@@ -240,7 +240,7 @@ export default function JobBoardsPage() {
           </div>
 
           <Link
-            href="/career/interview-prep"
+            href="/military-spouse-hub/career/interview-prep"
             className="msh-button"
           >
             Interview Prep →
@@ -255,7 +255,7 @@ export default function JobBoardsPage() {
 
           <div className="career-featured-grid">
             <Link
-              href="/career/resume-review"
+              href="/military-spouse-hub/career/resume"
               className="career-featured-card"
             >
               <h3>Resume Resources</h3>
@@ -264,7 +264,7 @@ export default function JobBoardsPage() {
             </Link>
 
             <Link
-              href="/career/linkedin"
+              href="/military-spouse-hub/career/linkedin"
               className="career-featured-card"
             >
               <h3>LinkedIn Optimization</h3>
@@ -273,7 +273,7 @@ export default function JobBoardsPage() {
             </Link>
 
             <Link
-              href="/career/remote-red-flags"
+              href="/military-spouse-hub/career/remote-red-flags"
               className="career-featured-card"
             >
               <h3>Remote Red Flags</h3>

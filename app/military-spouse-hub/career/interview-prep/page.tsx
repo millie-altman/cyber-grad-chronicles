@@ -146,7 +146,7 @@ export default function InterviewPrepPage() {
               </Link>
 
               <Link
-                href="/career/ai-tools"
+                href="/military-spouse-hub/career/ai-tools"
                 className="msh-button"
               >
                 AI Practice Tools →
@@ -210,7 +210,7 @@ export default function InterviewPrepPage() {
           </div>
 
           <Link
-            href="/career/ai-tools"
+            href="/military-spouse-hub/career/ai-tools"
             className="msh-button"
           >
             Practice With AI →
@@ -255,7 +255,7 @@ export default function InterviewPrepPage() {
           </div>
 
           <Link
-            href="/career/ai-tools"
+            href="/military-spouse-hub/career/ai-tools"
             className="msh-button"
           >
             AI Career Tools →
@@ -270,7 +270,7 @@ export default function InterviewPrepPage() {
 
           <div className="career-featured-grid">
             <Link
-              href="/career/resume-review"
+              href="/military-spouse-hub/career/resume"
               className="career-featured-card"
             >
               <h3>Resume Resources</h3>
@@ -279,7 +279,7 @@ export default function InterviewPrepPage() {
             </Link>
 
             <Link
-              href="/career/linkedin"
+              href="/military-spouse-hub/career/linkedin"
               className="career-featured-card"
             >
               <h3>LinkedIn Optimization</h3>
@@ -288,7 +288,7 @@ export default function InterviewPrepPage() {
             </Link>
 
             <Link
-              href="/career/job-boards"
+              href="/military-spouse-hub/career/job-boards"
               className="career-featured-card"
             >
               <h3>Job Boards</h3>

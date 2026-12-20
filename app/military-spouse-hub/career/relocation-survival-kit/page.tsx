@@ -162,7 +162,7 @@ export default function RelocationSurvivalKitPage() {
               </Link>
 
               <Link
-                href="/career/ai-tools"
+                href="/military-spouse-hub/career/ai-tools"
                 className="msh-button"
               >
                 AI Career Tools →
@@ -282,7 +282,7 @@ export default function RelocationSurvivalKitPage() {
           </div>
 
           <Link
-            href="/career/ai-tools"
+            href="/military-spouse-hub/career/ai-tools"
             className="msh-button"
           >
             AI Career Tools →
@@ -297,7 +297,7 @@ export default function RelocationSurvivalKitPage() {
 
           <div className="career-featured-grid">
             <Link
-            href="/career/resume-review"
+            href="/military-spouse-hub/career/resume"
               className="career-featured-card"
             >
               <h3>Resume Resources</h3>
@@ -306,7 +306,7 @@ export default function RelocationSurvivalKitPage() {
             </Link>
 
             <Link
-            href="/career/linkedin"
+            href="/military-spouse-hub/career/linkedin"
               className="career-featured-card"
             >
               <h3>LinkedIn Optimization</h3>
@@ -315,7 +315,7 @@ export default function RelocationSurvivalKitPage() {
             </Link>
 
             <Link
-            href="/career/remote-red-flags"
+            href="/military-spouse-hub/career/remote-red-flags"
               className="career-featured-card"
             >
               <h3>Remote Red Flags</h3>

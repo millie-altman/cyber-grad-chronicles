@@ -26,7 +26,7 @@ export const navigationGroups: NavigationGroup[] = [
     sections: [
       { label: "Career resources", links: [
         { href: "/career", label: "Free Career Guides" },
-        { href: "/career/ai-tools", label: "AI Tools" },
+        { href: "/military-spouse-hub/career/ai-tools", label: "AI Tools" },
         { href: "/research#career-field-notes", label: "Career Field Notes" },
       ] },
       { label: "Planning & support", links: [

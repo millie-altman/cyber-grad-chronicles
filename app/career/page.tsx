@@ -10,13 +10,13 @@ export const metadata = pageMetadata({
 });
 
 const militarySpouseResources = [
-  { title: "AI Tools", text: "Use practical prompts for resumes, LinkedIn, interviews, career pivots, and portfolio planning.", href: "/career/ai-tools" },
-  { title: "Career Breaks", text: "Translate PCS, caregiving, education, and life transitions into an honest career story.", href: "/career/career-breaks" },
-  { title: "Federal Jobs", text: "Understand USAJOBS, spouse preference, GS levels, and federal hiring pathways.", href: "/career/federal-jobs" },
-  { title: "Job Boards", text: "Find curated boards for military spouses, remote work, fellowships, and cybersecurity.", href: "/career/job-boards" },
-  { title: "LinkedIn", text: "Build a portable professional presence and become easier for recruiters to discover.", href: "/career/linkedin" },
-  { title: "Relocation Kit", text: "Protect your momentum during PCS with planning tools, timelines, and reset points.", href: "/career/relocation-survival-kit" },
-  { title: "Remote Red Flags", text: "Learn how to spot fake jobs, recruiter scams, and suspicious hiring practices.", href: "/career/remote-red-flags" },
+  { title: "AI Tools", text: "Use practical prompts for resumes, LinkedIn, interviews, career pivots, and portfolio planning.", href: "/military-spouse-hub/career/ai-tools" },
+  { title: "Career Breaks", text: "Translate PCS, caregiving, education, and life transitions into an honest career story.", href: "/military-spouse-hub/career/career-breaks" },
+  { title: "Federal Jobs", text: "Understand USAJOBS, spouse preference, GS levels, and federal hiring pathways.", href: "/military-spouse-hub/career/federal-jobs" },
+  { title: "Job Boards", text: "Find curated boards for military spouses, remote work, fellowships, and cybersecurity.", href: "/military-spouse-hub/career/job-boards" },
+  { title: "LinkedIn", text: "Build a portable professional presence and become easier for recruiters to discover.", href: "/military-spouse-hub/career/linkedin" },
+  { title: "Relocation Kit", text: "Protect your momentum during PCS with planning tools, timelines, and reset points.", href: "/military-spouse-hub/career/relocation-survival-kit" },
+  { title: "Remote Red Flags", text: "Learn how to spot fake jobs, recruiter scams, and suspicious hiring practices.", href: "/military-spouse-hub/career/remote-red-flags" },
 ];
 
 export default function CareerPage() {

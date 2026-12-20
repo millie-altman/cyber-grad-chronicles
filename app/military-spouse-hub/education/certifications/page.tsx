@@ -137,6 +137,15 @@ export default function CertificationsPage() {
               to go.
             </p>
 
+            <p>
+              <small>
+                Last checked: December 2026
+                <br />
+                Eligibility for MyCAA, SpouseWorks, and Hiring Our Heroes can change.
+                Check each program&apos;s official site to confirm current requirements.
+              </small>
+            </p>
+
             <div className="msh-hero-actions">
               <Link href="#roadmap" className="msh-button">
                 View Roadmap →
