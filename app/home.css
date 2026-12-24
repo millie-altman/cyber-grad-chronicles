@@ -46,7 +46,7 @@
 
 .cg-eyebrow {
   margin: 0 0 1rem;
-  color: var(--accent-dark);
+  color: var(--accent-light);
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.24em;
@@ -354,7 +354,7 @@
   display: block;
   width: 1.35rem;
   min-height: 0.7rem;
-  background: linear-gradient(180deg, var(--accent-light), var(--accent-dark));
+  background: linear-gradient(180deg, var(--accent-light), var(--accent));
   border-radius: 999px 999px 0.25rem 0.25rem;
   box-shadow: 0 0 14px rgba(214, 184, 123, 0.16);
   transition: height var(--transition), filter var(--transition);
@@ -382,7 +382,7 @@
   width: 0.75rem;
   height: 0.75rem;
   flex: 0 0 0.75rem;
-  border: 1px solid var(--accent-dark);
+  border: 1px solid var(--accent);
   border-radius: 50%;
   box-shadow: 0 0 0 4px rgba(184, 138, 68, 0.08);
 }
@@ -515,7 +515,7 @@
 .cg-card > span:first-child {
   display: block;
   margin-bottom: 1rem;
-  color: var(--accent-dark);
+  color: var(--accent-light);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -839,7 +839,7 @@
 .cg-command-brand {
   margin-bottom: 0.45rem;
   color: var(--accent-light);
-  font-family: var(--font-ui);
+  font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -847,6 +847,7 @@
 }
 
 .cg-command-heading h1 {
+  font-family: var(--font-ui);
   color: var(--text-primary);
   font-size: clamp(2rem, 4vw, 3.2rem);
   font-weight: 500;
@@ -1654,7 +1655,7 @@
 .cg-changelog-search {
   display: grid;
   gap: 0.45rem;
-  color: var(--accent-dark);
+  color: var(--accent-light);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;

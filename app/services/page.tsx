@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
-import { reviews, bundles, sites, extras, care, type Offering } from "./offerings";
+import { offeringId, reviews, bundles, sites, extras, care, type Offering } from "./offerings";
 import { faqCategories } from "./faq";
 import "./services.css";
 
@@ -18,7 +18,7 @@ function Cards({ items }: { items: Offering[] }) {
       {items.map(item => {
         const href = item.href?.trim();
         return (
-          <article className="card offer" key={item.name}>
+          <article className="card offer" id={offeringId(item)} key={item.name}>
             <h3>{item.name}</h3>
             <p className="offer-price">${item.price.toLocaleString("en-US")}{item.monthly && <small>/month</small>}</p>
             <p>{item.description}</p>

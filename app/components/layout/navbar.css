@@ -1,4 +1,4 @@
-﻿.navbar {
+.navbar {
   position: sticky;
   top: 0;
   z-index: 100;
@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   gap: clamp(1.5rem, 2.5vw, 3rem);
-  font-family: var(--font-serif);
+  font-family: var(--font-ui);
   background:
     radial-gradient(circle at top left, rgba(184, 138, 68, 0.1), transparent 28%),
     rgba(5, 7, 9, 0.97);
@@ -18,8 +18,9 @@
 .navbar-logo {
   flex-shrink: 0;
   color: var(--text-primary);
-  font-family: var(--font-serif);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.9375rem;
   letter-spacing: 0.08em;
   line-height: 1.5;
 }
@@ -33,7 +34,7 @@
 .navbar-navigation {
   flex: 1;
   min-width: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-ui);
 }
 
 .navbar-panel {
@@ -61,7 +62,7 @@
   min-height: 76px;
   padding: 0.65rem 0.75rem;
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   font-weight: 400;
   line-height: 1.6;
   white-space: nowrap;
@@ -126,7 +127,7 @@
 .nav-group-label {
   padding: 0.6rem 0.75rem 0.85rem;
   color: var(--accent-light);
-  font-size: 0.7rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -155,7 +156,7 @@
   padding: 0.7rem 0.75rem;
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
@@ -186,7 +187,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   font-weight: 400;
   line-height: 1.5;
   white-space: nowrap;
@@ -277,7 +278,7 @@
     min-height: 52px;
     padding: 0.85rem 0.75rem;
     border-radius: var(--radius-sm);
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
     white-space: normal;
   }
 
@@ -305,7 +306,7 @@
     display: block;
     flex-basis: 100%;
     color: var(--text-secondary);
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
   }
 
   .navbar-auth {
@@ -321,7 +322,7 @@
   }
 
   .navbar-logo {
-    font-size: 0.8rem;
+    font-size: 0.9375rem;
   }
 
   .navbar-panel {

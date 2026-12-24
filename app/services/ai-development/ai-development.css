@@ -36,7 +36,7 @@
 
 .ai-dev-case { display: grid; gap: 1rem; padding: clamp(1.25rem, 3vw, 2.5rem); margin-top: 1.5rem; }
 .ai-dev-case header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
-.ai-dev-case h3 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); }
+.ai-dev-case h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: normal; font-size: clamp(1.4rem, 2.5vw, 1.8rem); }
 .ai-dev-status, .ai-dev-stack { font-family: var(--font-mono); font-size: 0.85rem; }
 .ai-dev-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .ai-dev-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }

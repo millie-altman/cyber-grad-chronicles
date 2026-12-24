@@ -1,7 +1,7 @@
 
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
-import { JetBrains_Mono, Libre_Baskerville, Manrope } from "next/font/google";
+import { Cinzel, Inter, JetBrains_Mono, Libre_Baskerville } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -11,10 +11,14 @@ const libreBaskerville = Libre_Baskerville({
   weight: ["400", "700"],
 });
 
-const manrope = Manrope({
+const cinzel = Cinzel({
   subsets: ["latin"],
-  variable: "--font-manrope",
-  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-cinzel",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
 });
 
 const jetBrainsMono = JetBrains_Mono({
@@ -98,7 +102,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${libreBaskerville.variable} ${manrope.variable} ${jetBrainsMono.variable}`}
+      className={`${libreBaskerville.variable} ${cinzel.variable} ${inter.variable} ${jetBrainsMono.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >

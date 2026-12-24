@@ -1,10 +1,11 @@
 :root {
   /* Typography */
 
-  --font-sans: var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cinzel), Cinzel, Georgia, serif;
+  --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-libre-baskerville), "Libre Baskerville", Georgia, serif;
-  --font-ui: var(--font-manrope), Manrope, ui-sans-serif, system-ui, sans-serif;
-  --font-script: var(--font-libre-baskerville), "Libre Baskerville", Georgia, serif;
+  --font-ui: var(--font-sans);
+  --font-script: var(--font-serif);
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 
   /* Backgrounds */
@@ -23,11 +24,11 @@
 
   --accent: #b88a44;
   --accent-light: #d6b87b;
-  --accent-dark: #8f6b35;
 
   /* Text */
 
   --text-primary: #f4f0e8;
+  --text-reading: #d5cfc4;
   --text-secondary: #b8b1a5;
   --text-muted: #8a8a87;
 
@@ -243,7 +244,7 @@ img {
 /* TEXT UTILITIES */
 
 .eyebrow {
-  color: var(--accent-dark);
+  color: var(--accent-light);
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-size: 0.75rem;
@@ -307,6 +308,16 @@ h6 {
   font-weight: 400;
   letter-spacing: 0.08em;
   line-height: 1.15;
+}
+
+h1 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+code, pre, kbd, samp, [role="log"], [role="status"] {
+  font-family: var(--font-mono);
 }
 
 /* COMPONENTS UI */

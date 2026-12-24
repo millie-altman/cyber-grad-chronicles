@@ -9,6 +9,10 @@ export type Offering = {
   monthly?: boolean;
 };
 
+export function offeringId(item: Offering) {
+  return item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
 export const reviews: Offering[] = [
   {
     name: "Resume Review", price: 30, href: process.env.NEXT_PUBLIC_STRIPE_RESUME_REVIEW,

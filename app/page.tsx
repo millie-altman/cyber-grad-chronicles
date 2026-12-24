@@ -3,7 +3,11 @@ import LocalBanner from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import Link from "next/link";
 import { siteUpdates } from "./changelog/siteUpdates";
-import "./home.css";
+import Image from "next/image";
+import { academyModules } from "./academy/academyData";
+import { bundles, reviews, offeringId } from "./services/offerings";
+import StartPicker from "./StartPicker";
+import "./landing.css";
 
 export const metadata = pageMetadata({
   title: "Cybersecurity Learning and Careers",
@@ -12,116 +16,121 @@ export const metadata = pageMetadata({
   alternates: { canonical: "/" },
 });
 
-const coreAreas = [
-  { number: "01", title: "Academy", href: "/academy", description: "Build practical cybersecurity knowledge through lessons, learning paths, quizzes, achievements, and module completion.", link: "Start learning" },
-  { number: "02", title: "Career Intelligence", href: "/career", description: "Turn experience into direction with career roadmaps, resume and portfolio tools, interview preparation, and mentorship.", link: "Plan your next move" },
-  { number: "03", title: "Research Lab", href: "/research", description: "Explore threat intelligence, AI research, ransomware analysis, technical projects, and field notes from the lab.", link: "Enter the lab" },
-  { number: "04", title: "Community", href: "/military-spouse-hub", description: "Find encouragement, stories, practical resources, and a supportive starting point for military-connected learners.", link: "Find your community" },
-  { number: "05", title: "About the Founder", href: "/about", description: "Follow the journey, credentials, experience, GitHub projects, and the future vision for a digital twin.", link: "Meet the founder" },
-];
-
-const latestUpdates = siteUpdates.slice(0, 6);
+const intro = academyModules[0];
+const feature = siteUpdates.find(item => item.href === "/research/securing-agentic-ai-with-threatlens")!;
+const latest = siteUpdates.filter(item => item !== feature && item.href.startsWith("/research") && item.href !== "/research").slice(0, 4);
 
 export default function HomePage() {
   return (
     <>
       <LocalBanner />
-      <main className="home-page">
-        <section className="cg-hero">
-          <div className="cg-hero-overlay" />
-          <div className="cg-hero-content">
-            <p className="cg-eyebrow">Cybersecurity · Learning · Careers · Resilience</p>
-            <h1>Cyber Grad <span>Chronicles</span></h1>
-            <p className="cg-hero-text">A cybersecurity learning and career platform for students, career changers, military spouses, and rural learners building what comes next.</p>
-            <div className="cg-buttons">
-              <Link href="/academy" className="cg-btn primary">Visit the Academy</Link>
-              <Link href="/my-journey" className="cg-btn secondary">View My Journey</Link>
-            </div>
-            <Link href="/about#founders-journey" className="cg-hero-text-link">Read the story behind Cyber Grad Chronicles <span aria-hidden="true"> →</span></Link>
-          </div>
-        </section>
-
-        <section className="cg-intro">
-          <p className="cg-eyebrow">One platform, five ways forward</p>
-          <h2>You can never fail if you do not stop trying.</h2>
-          <p>Cyber Grad Chronicles brings learning, career development, research, community, and the founder&apos;s story into one connected experience. Start with the area that meets you where you are, then follow the path that fits what you are building.</p>
-        </section>
-
-        <section className="cg-latest" aria-labelledby="latest-heading">
-          <div className="cg-latest-heading">
+      <main className="landing">
+        <section className="landing-hero">
+          <div className="landing-wrap">
             <div>
-              <p className="cg-eyebrow">A living platform</p>
-              <h2 id="latest-heading">Latest from the Chronicles</h2>
+              <h1>A way into cybersecurity, from wherever you’re starting.</h1>
+              <p>Learn the basics, explore real research and get help turning your experience into a cybersecurity career.</p>
+              <Link className="landing-button gold" href={`/academy/${intro.slug}/${intro.lessons[0].slug}`}>Start the first lesson</Link>
             </div>
-            <Link href="/changelog" className="cg-latest-all">View what&apos;s new →</Link>
+            <div className="landing-crest">
+              <Image src="/images/heroes/home-page.png" alt="" fill preload sizes="(max-width: 760px) 480px, 1050px" />
+            </div>
           </div>
+        </section>
 
-          <div className="cg-latest-list">
-            {latestUpdates.map((update) => (
-              <Link href={update.href} className="cg-latest-item" key={update.title}>
-                <p className="cg-latest-date">{update.date}</p>
-                <h3>{update.title}</h3>
-                <p>{update.description}</p>
-                <span className="cg-latest-arrow" aria-hidden="true">→</span>
-              </Link>
+        <section className="landing-wrap">
+          <h2 id="start-question">What brings you here today?</h2>
+          <StartPicker />
+        </section>
+
+        <section className="landing-band">
+          <div className="landing-wrap lesson-preview">
+            <div>
+              <h2>One lesson at a time.</h2>
+              <p>Start with the basics in Cybersecurity 101. Each lesson takes just a few minutes. Visit My Journey for career resources and rewards.</p>
+              <Link href="/my-journey">Open My Journey</Link>
+            </div>
+            <div className="lesson-card">
+              <div><h3>{intro.title}</h3><small>Example · 1 of {intro.lessons.length} lessons</small></div>
+              <progress value={1} max={intro.lessons.length} aria-label="Example lesson progress" />
+              {intro.lessons.map((lesson, i) => (
+                <Link key={lesson.slug} href={`/academy/${intro.slug}/${lesson.slug}`}>
+                  <span aria-hidden="true">{i === 0 && "✓"}</span>
+                  {lesson.title}
+                  <small>{lesson.duration.split(" min")[0]} min</small>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="landing-wrap career-help">
+          <h2>Your experience deserves to be understood.</h2>
+          <p>Get personal, written feedback on what employers see first. Pick a bundle or start with one review.</p>
+          <div className="landing-bundles">
+            {bundles.map(item => (
+              <article key={item.name}>
+                <h3>{item.name}</h3>
+                <div className="landing-price">${item.price}</div>
+                <p>{item.description}</p>
+                <ul>{item.includes.map(point => <li key={point}>{point}</li>)}</ul>
+                <Link className="landing-button" href={`/services#${offeringId(item)}`}>Choose {item.name}</Link>
+              </article>
             ))}
           </div>
+          <nav className="service-menu" aria-labelledby="individual-services">
+            <h3 id="individual-services">Individual services</h3>
+            <ul>
+              {reviews.filter(item => item.name.endsWith("Review") || item.name === "Interview Prep Guide").map(item => (
+                <li key={item.name}>
+                  <Link href={`/services#${offeringId(item)}`}>
+                    <span>{item.name}</span>
+                    <span className="service-price">${item.price}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="service-actions">
+              <Link href="/services#bundles">Compare bundles</Link>
+              <Link href="/services">All services <span aria-hidden="true">→</span></Link>
+            </div>
+          </nav>
         </section>
 
-        <section className="cg-section" aria-labelledby="core-areas-heading">
-          <div className="cg-section-header">
-            <p className="cg-eyebrow">Explore the platform</p>
-            <h2 id="core-areas-heading">Choose where you want to begin.</h2>
-            <p>Each area has its own purpose, while the whole platform works together to support your growth.</p>
-          </div>
-          <div className="cg-card-grid cg-core-grid">
-            {coreAreas.map((area) => (
-              <Link href={area.href} className="cg-card" key={area.title}>
-                <span>{area.number}</span>
-                <h3>{area.title}</h3>
-                <p>{area.description}</p>
-                <div className="cg-card-link">{area.link}<span aria-hidden="true"> →</span></div>
+        <section className="landing-band">
+          <div className="landing-wrap">
+            <div className="latest-heading">
+              <h2>Latest from the Chronicles</h2>
+              <Link href="/changelog">See everything new</Link>
+            </div>
+            <div className="landing-news">
+              <Link href={feature.href}>
+                <div className="landing-art">
+                  <Image src="/images/research/ai-security/agentic-ai.png" fill sizes="(max-width: 760px) 100vw, 580px" alt="" />
+                </div>
+                <h3>{feature.title}</h3>
+                <p>How tool-free model calls, evidence checks and reviewing the exact draft limit what AI can do.</p>
               </Link>
-            ))}
-          </div>
-        </section>
-
-        <section className="cg-journey-feature">
-          <div>
-            <p className="cg-eyebrow">Optional progress dashboard</p>
-            <h2>Make your progress visible.</h2>
-            <p>My Journey is a personal dashboard for tracking Academy modules, career activities, achievements, and next steps. It is separate from the founder&apos;s personal Journey page, so your progress and the story behind the platform stay easy to understand.</p>
-          </div>
-          <Link href="/my-journey" className="cg-btn primary">Explore My Journey</Link>
-        </section>
-
-        <section className="cg-career-feature">
-          <div className="cg-career-feature-content">
-            <div>
-              <p className="cg-eyebrow">Career Intelligence</p>
-              <h2>Your experience deserves to be understood.</h2>
-              <p>Get focused support for communicating your skills, experience, projects, and professional direction.</p>
-            </div>
-            <div className="cg-career-feature-services">
-              <Link href="/military-spouse-hub/career/resume"><span>01</span>Resume Review</Link>
-              <Link href="/career/linkedin-review"><span>03</span>LinkedIn Review</Link>
-              <Link href="/career/portfolio-review"><span>05</span>Portfolio Review</Link>
-              <Link href="/military-spouse-hub/career/interview-prep"><span>06</span>Interview Preparation</Link>
+              <div>
+                {latest.map(item => (
+                  <Link key={item.title} href={item.href}><small>{item.date}</small>{item.title}</Link>
+                ))}
+              </div>
             </div>
           </div>
-          <div className="cg-buttons">
-            <Link href="/career" className="cg-btn primary">Explore Career Intelligence</Link>
-            <Link href="/career/bundles" className="cg-btn secondary">Compare Bundles</Link>
-          </div>
         </section>
 
-        <section className="cg-callout">
-          <p className="cg-eyebrow">Built with purpose</p>
-          <h2>There is more than one way to build a cybersecurity career.</h2>
-          <p>This platform brings together the lessons, tools, research, professional guidance, and community resources I wish I had when I started building from rural Alaska.</p>
-          <div className="cg-buttons">
-            <Link href="/military-spouse-hub" className="cg-btn primary">View Community Resources</Link>
-            <Link href="/connect" className="cg-btn secondary">Connect With Me</Link>
+        <section className="landing-quote">
+          <Image src="/images/military-spouse-hub/where-start-hero.png" alt="" fill sizes="100vw" />
+          <div className="landing-wrap">
+            <h2>You can never fail if you do not stop trying.</h2>
+            <p>This platform brings together the lessons, tools and guidance I wish I had when I started building from rural Alaska.</p>
+            <strong>Millie Altman, founder</strong>
+            <div className="landing-links">
+              <Link className="landing-button gold" href="/about">Read my story</Link>
+              <Link className="landing-button" href="/connect">Connect with me</Link>
+            </div>
           </div>
         </section>
       </main>

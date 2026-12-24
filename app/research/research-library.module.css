@@ -29,7 +29,7 @@
 .views button[aria-pressed="true"],
 .previewHeader button:hover,
 .catalogEntry button:hover {
-  border-color: var(--accent-dark);
+  border-color: var(--accent-light);
   background: var(--bg-hover);
 }
 
@@ -102,7 +102,7 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     padding: .3rem;
-    scrollbar-color: var(--accent-dark) var(--bg-primary);
+    scrollbar-color: var(--accent) var(--bg-primary);
     scrollbar-width: thin;
   }
 
@@ -115,7 +115,7 @@
   --leather: #4b2c29;
   --binding: #70513e;
   scroll-margin-top: 8rem;
-  border: 1px solid var(--accent-dark);
+  border: 1px solid var(--accent);
   border-radius: 5px;
   background: #151210;
   box-shadow: 0 .5rem 1.25rem #0005, inset 0 0 0 3px #080706;
@@ -140,7 +140,7 @@
   justify-content: space-between;
   gap: .4rem 1rem;
   padding: .85rem clamp(.85rem, 3vw, 1.5rem);
-  border-bottom: 1px solid var(--accent-dark);
+  border-bottom: 1px solid var(--accent);
   background:
     repeating-linear-gradient(0deg, #ffffff03 0 1px, transparent 1px 5px),
     linear-gradient(175deg, #26201a, #14110f 66%, #1f1915);
@@ -176,7 +176,7 @@
     repeating-linear-gradient(0deg, #e4b77905 0 1px, transparent 1px 4px, #0002 4px 5px, transparent 5px 9px),
     repeating-linear-gradient(to bottom,
       #080706 0, #221b16 16%, #18130f calc(var(--row-height) - 15px),
-      var(--accent-dark) calc(var(--row-height) - 15px),
+      var(--accent) calc(var(--row-height) - 15px),
       #463322 calc(var(--row-height) - 12px),
       #221911 calc(var(--row-height) - 4px),
       #0c0908 var(--row-height));
@@ -266,7 +266,7 @@
   max-width: calc(100% - 1.3rem);
   margin-inline: auto;
   padding: .4rem .75rem;
-  border: 1px solid var(--accent-dark);
+  border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
   background: var(--bg-primary);
   box-shadow: 0 .25rem .75rem #0008;
@@ -286,7 +286,7 @@
   inset: 0 .4rem auto auto;
   width: .45rem;
   height: 1.2rem;
-  background: linear-gradient(90deg, var(--accent-dark), var(--accent-light));
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
 }
 
@@ -308,7 +308,7 @@
   width: 100%;
   height: 5.2rem;
   object-fit: cover;
-  border: 1px solid var(--accent-dark);
+  border: 1px solid var(--accent);
   flex: none;
 }
 
@@ -322,7 +322,7 @@
 
 .book[data-edition="distinguished"] {
   border: 2px solid var(--accent-light);
-  outline: 1px solid var(--accent-dark);
+  outline: 1px solid var(--accent);
   outline-offset: -5px;
 }
 

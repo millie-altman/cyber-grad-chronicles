@@ -54,7 +54,7 @@
 .research-eyebrow,
 .eyebrow,
 .project-tag {
-  color: var(--accent-dark);
+  color: var(--accent-light);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -266,7 +266,7 @@
   border: 1px solid rgba(184, 138, 68, 0.2);
   border-radius: 999px;
   background: rgba(184, 138, 68, 0.045);
-  color: var(--accent-dark);
+  color: var(--accent-light);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -331,7 +331,7 @@
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1rem;
-  color: var(--accent-dark);
+  color: var(--accent-light);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -431,7 +431,7 @@
       transparent 55%
     ),
     var(--bg-card);
-  color: var(--accent-dark);
+  color: var(--accent-light);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -453,7 +453,7 @@
 }
 
 .featured-research-meta span {
-  color: var(--accent-dark);
+  color: var(--accent-light);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -559,7 +559,7 @@
 }
 
 .research-archive-id span {
-  color: var(--accent-dark);
+  color: var(--accent-light);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -657,7 +657,7 @@
   align-items: center;
   gap: 0.4rem;
   margin-bottom: 2rem;
-  color: var(--accent-dark);
+  color: var(--accent-light);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -688,7 +688,7 @@
 
 .last-updated {
   margin-bottom: 2rem;
-  color: var(--accent-dark);
+  color: var(--accent-light);
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -696,6 +696,12 @@
 }
 
 /* ARTICLE CONTENT */
+
+.library-article h1,
+.research-markdown,
+.research-markdown :is(p, li, strong, blockquote) {
+  font-family: var(--font-serif);
+}
 
 .research-markdown {
   overflow-wrap: anywhere;
@@ -983,7 +989,7 @@
 .snapshot-grid span {
   display: block;
   margin-bottom: 0.45rem;
-  color: var(--accent-dark);
+  color: var(--accent-light);
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.14em;
