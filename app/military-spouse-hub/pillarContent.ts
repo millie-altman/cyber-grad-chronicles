@@ -45,7 +45,7 @@ See recommended certifications by career path in [Certifications for Military Sp
     title: "Your first projects and a portable home lab",
     body: `Certifications open doors. Projects show what you can actually do. Start small: analyze a phishing email, write a script that checks IP addresses, or write a short threat report. Document what you did and what you learned, then publish it on GitHub or a blog.
 
-A home lab doesn't need a closet full of hardware. A laptop, free virtual machines and cloud free tiers can all move with you on a PCS. To see what this can look like, browse the [projects in the Research Lab](/research#research-library), which all started as small experiments.`,
+A home lab doesn't need a closet full of hardware. A laptop, free virtual machines and cloud free tiers can all move with you on a PCS. To see what this can look like, browse the [projects in the Research Lab](/research#labs-projects), which all started as small experiments.`,
   },
   {
     id: "finding-the-job",
