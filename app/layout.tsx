@@ -4,6 +4,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { Cinzel, Inter, JetBrains_Mono, Libre_Baskerville } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const libreBaskerville = Libre_Baskerville({
   subsets: ["latin"],
@@ -109,6 +110,7 @@ export default function RootLayout({
       <body>
         <ClerkProvider>{children}</ClerkProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
