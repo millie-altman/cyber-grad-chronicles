@@ -743,3 +743,39 @@
     transform: none;
   }
 }
+
+.academy-lesson-body section p + p {
+  margin-top: 1.1rem;
+}
+
+.academy-lesson-body section li a {
+  color: var(--accent-light);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.academy-code {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: 0.9rem/1.7 var(--font-mono), monospace;
+}
+
+.academy-key-terms > div {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.academy-key-terms dt {
+  color: var(--accent-light);
+  font-weight: 600;
+}
+
+.academy-key-terms dd {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+}
