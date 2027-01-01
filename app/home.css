@@ -17,7 +17,7 @@
   align-items: center;
   justify-content: center;
   padding: 7rem 1.5rem 5rem;
-  background-image: url("/images/heroes/home-page.png");
+  background-image: url("/images/home/home-page.png");
   background-size: cover;
   background-position: center;
   overflow: hidden;
@@ -1508,7 +1508,7 @@
   padding-bottom: 5rem;
   background:
     linear-gradient(rgba(5, 7, 9, 0.78), rgba(5, 7, 9, 0.9)),
-    url("/images/heroes/home-page.png") center top / cover fixed;
+    url("/images/home/home-page.png") center top / cover fixed;
 }
 
 .cg-changelog-hero {

@@ -1,0 +1,15 @@
+.lp-community {
+  --eyebrow: var(--beige);
+  background: var(--espresso);
+  border-top: 1px solid var(--slate);
+}
+
+.lp-community h2 + p { margin-top: var(--space-3); color: var(--beige); }
+
+.lp-community dl { margin-block: var(--space-4) var(--space-5); }
+.lp-community dl div {
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--slate);
+}
+.lp-community dt { font: 500 1.2rem/1.4 var(--type-heading); }
+.lp-community dd { color: var(--beige); }

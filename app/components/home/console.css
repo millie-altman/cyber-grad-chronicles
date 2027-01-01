@@ -1,0 +1,169 @@
+.lp-console { background: var(--charcoal); border-top: 1px solid var(--slate); }
+.lp-console-wrap {
+  width: min(86%, 1120px);
+  margin-inline: auto;
+  padding-block: var(--space-section);
+}
+.lp-console h2 + p { margin-block: var(--space-2) var(--space-5); color: var(--beige); }
+.lp-console ul { list-style: none; }
+
+.lp-console-frame {
+  overflow: hidden;
+  background: var(--onyx);
+  border: 1px solid var(--slate);
+  border-top-color: var(--gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-heavy);
+}
+
+/* Title bar */
+.lp-console-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) clamp(1rem, 2.5vw, 1.75rem);
+  background: var(--charcoal);
+  border-bottom: 1px solid var(--slate);
+}
+.lp-console-bar p {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--beige);
+  font: 500 0.875rem/1.6 var(--type-label);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+}
+.lp-console-bar span { color: var(--gold); }
+.lp-console-bar i { width: 11px; height: 11px; border: 1px solid var(--beige); border-radius: var(--radius); }
+.lp-console-bar i:nth-child(3) { margin-right: 0.4rem; }
+.lp-console-bar .lp-console-tag {
+  padding: 0.2rem 0.9rem;
+  background: var(--gold);
+  border-radius: var(--radius);
+  color: var(--onyx);
+  text-transform: none;
+}
+
+/* Tabs */
+.lp-console-tabs {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) clamp(1rem, 2.5vw, 1.75rem) 0;
+  background: var(--charcoal);
+  border-bottom: 1px solid var(--slate);
+}
+.lp-console-tabs button {
+  min-height: 56px;
+  margin-bottom: -1px;
+  padding-inline: var(--space-4);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--radius);
+  color: var(--beige);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lp-console-tabs button:hover { color: var(--ivory); }
+.lp-console-tabs button:focus-visible { outline-offset: -4px; }
+.lp-console-tabs button[aria-selected="true"] {
+  background: var(--onyx);
+  border-color: var(--slate);
+  border-top: 3px solid var(--gold);
+  color: var(--gold);
+}
+
+/* Panels share one cell on wide screens, so switching tabs keeps the frame still. */
+.lp-console-panels { display: grid; }
+.lp-console-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.lp-console-panel[data-active="false"] { visibility: hidden; }
+
+.lp-console-sheet {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  border-radius: var(--radius);
+}
+.lp-console-sheet .lp-eyebrow { margin-bottom: var(--space-2); }
+.lp-console-sheet h3 { font: 500 clamp(1.6rem, 3vw, 2.25rem)/1.25 var(--type-heading); }
+.lp-console-sheet h3 + p { margin-block: var(--space-1) var(--space-4); text-wrap: pretty; }
+
+/* One of four modules done, as an example */
+.lp-console-progress {
+  height: 7px;
+  background: linear-gradient(90deg, var(--gold) 25%, var(--beige) 25%);
+  border-radius: var(--radius);
+}
+.lp-console-note, .lp-console-status {
+  color: var(--plum);
+  font: 500 0.875rem/1.6 var(--type-label);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+}
+.lp-console-note { margin-block: var(--space-3) var(--space-4); }
+
+.lp-console-rows > * { padding-block: 0.9rem; border-top: 1px solid var(--beige); }
+.lp-console-rows > :has(> .lp-row) { padding-block: 0; }
+.lp-console-rows .lp-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 64px;
+  color: var(--charcoal);
+}
+.lp-console-rows .lp-row-title { font-size: 1.125rem; }
+
+.lp-console-check {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--plum);
+  border-radius: var(--radius);
+}
+.lp-console-check[data-status="Complete"] { background: var(--espresso); border-color: var(--espresso); color: var(--ivory); }
+.lp-console-check[data-status="Up next"] { border-color: var(--gold); box-shadow: 0 0 0 4px var(--beige); }
+.lp-console-check[data-status="Up next"]::before { content: ""; width: 8px; height: 8px; background: var(--espresso); border-radius: var(--radius); }
+
+.lp-console-briefs > li, .lp-console-rows > div {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: var(--space-1) var(--space-4);
+}
+.lp-console-briefs h4 { font: 500 1.3rem/1.35 var(--type-heading); letter-spacing: 0; }
+.lp-console-briefs h4 a { display: block; padding-block: 0.6rem; margin-block: -0.6rem; }
+.lp-console-rows dt { font: 500 1.2rem/1.4 var(--type-heading); }
+
+.lp-console-more { align-self: flex-start; margin-top: auto; padding-top: var(--space-3); padding-bottom: 0.6rem; font-weight: 700; }
+
+@media (max-width: 1000px) {
+  .lp-console-panel[data-active="false"] { display: none; }
+}
+
+@media (max-width: 760px) {
+  .lp-console-wrap { width: calc(100% - 2.5rem); }
+  .lp-console-bar i { display: none; }
+  .lp-console-tabs { gap: 0; }
+  .lp-console-tabs button { flex: 1; padding-inline: var(--space-1); }
+  .lp-console-panel { padding: 0.75rem; }
+  .lp-console-briefs > li, .lp-console-rows > div { grid-template-columns: 1fr; }
+  .lp-console-rows .lp-row { grid-template-columns: auto 1fr; row-gap: 0; padding-block: 0.75rem; }
+  .lp-console-rows .lp-console-check { grid-row: span 2; }
+}
+
+/* Without JavaScript the tabs can't switch, so show all three panels instead. */
+@media (scripting: none) {
+  .lp-console-tabs { display: none; }
+  .lp-console-panel { grid-area: auto; }
+  .lp-console-panel[data-active="false"] { display: grid; visibility: visible; }
+}

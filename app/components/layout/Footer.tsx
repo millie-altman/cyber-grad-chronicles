@@ -1,10 +1,14 @@
 ﻿import Link from "next/link";
 import { researchCategories } from "../../research/categories";
+import { siteFonts } from "./fonts";
+import "./palette.css";
 import "./footer.css";
 
 const coreLinks = [
   { href: "/academy", label: "Academy" },
   { href: "/career", label: "Career Intelligence" },
+  { href: "/services", label: "Services" },
+  { href: "/career/mentorship", label: "Mentorship" },
   { href: "/research", label: "Research Lab" },
   { href: "/military-spouse-hub", label: "Community" },
   { href: "/about", label: "About the Founder" },
@@ -25,6 +29,8 @@ const socialLinks = [
   { href: "https://www.tiktok.com/@cybergradchronicles", label: "TikTok" },
 ];
 
+/* The footer on every page. My Journey needs an account, so it isn't loaded ahead of time:
+   that would hit the sign-in redirect. */
 export default function Footer() {
   const portal = process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL?.trim();
   const navigationGroups = [
@@ -41,7 +47,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="footer">
+    <footer className={`footer ${siteFonts}`}>
       <div className="footer-shell">
         <div className="footer-brand">
           <p className="footer-eyebrow">Cybersecurity · Learning · Resilience</p>
@@ -81,7 +87,7 @@ export default function Footer() {
               <ul>
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
+                    <Link href={link.href} prefetch={link.href === "/my-journey" ? false : undefined}>{link.label}</Link>
                   </li>
                 ))}
               </ul>
@@ -93,12 +99,11 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="footer-bottom-inner">
           <p>© 2026 Cyber Grad Chronicles · Built by Millie Altman</p>
-          <p>
-            <Link href="/terms">Terms of Service</Link>
-            {" · "}
-            <Link href="/refund-policy">Refund Policy</Link>
-          </p>
-          {portal && <p><a href={portal}>Manage your subscription</a></p>}
+          <ul>
+            <li><Link href="/terms">Terms of Service</Link></li>
+            <li><Link href="/refund-policy">Refund Policy</Link></li>
+            {portal && <li><a href={portal}>Manage your subscription</a></li>}
+          </ul>
           <p>Learning in public. Proof in progress.</p>
         </div>
       </div>

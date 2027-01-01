@@ -1,0 +1,128 @@
+/* Landing page design system. Scoped to .lp-theme so other pages are unaffected. */
+.lp-theme {
+  /* Colors and fonts come from layout/palette.css. */
+  --label-spacing: 0.14em; /* uppercase labels */
+
+  /* Spacing */
+  --header-height: 76px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-section: clamp(3.5rem, 7vw, 6.5rem);
+
+  /* Corners: square everywhere. Raise this one value to round them all. */
+  --radius: 0;
+
+  /* Shadows and focus */
+  --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.3);
+  --shadow-heavy: 0 22px 48px rgba(0, 0, 0, 0.45);
+  --focus-ring: 2px solid var(--gold);
+
+  /* Links: these change on ivory, below. */
+  --link: var(--gold);
+  --link-hover: var(--ivory);
+  --link-line: var(--gold);
+
+  /* globals.css reads these site-wide names. */
+  --bg-primary: var(--onyx);
+  --bg-secondary: var(--charcoal);
+  --border: var(--slate);
+  --accent: var(--gold);
+  --accent-light: var(--gold);
+  --text-primary: var(--ivory);
+  --text-reading: var(--ivory);
+  --text-secondary: var(--beige);
+  --text-muted: var(--beige);
+  --font-display: var(--type-heading);
+  --font-serif: var(--type-heading);
+  --font-script: var(--type-heading);
+  --font-sans: var(--type-body);
+  --font-ui: var(--type-body);
+  --font-mono: var(--type-label);
+
+  background: var(--onyx);
+  color: var(--ivory);
+  font-family: var(--type-body);
+}
+
+/* The page behind the content. The system font stops the other pages' body font from downloading here. */
+body:has(> .lp-theme) { background: #0D0D0D; font-family: system-ui, sans-serif; }
+
+.lp {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Lesson surfaces. */
+.lp-ivory {
+  --link: var(--espresso);
+  --link-hover: var(--plum);
+  --link-line: var(--plum);
+  --eyebrow: var(--plum);
+  background: var(--ivory);
+  color: var(--charcoal);
+}
+
+/* Buttons */
+.lp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem var(--space-4);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  font: 700 1rem/1.4 var(--type-body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lp-button-primary { background: var(--gold); color: var(--onyx); }
+.lp-button-secondary { background: transparent; border-color: var(--beige); color: var(--ivory); }
+.lp-ivory .lp-button-secondary { border-color: var(--charcoal); color: var(--charcoal); }
+.lp-theme .lp-button:hover {
+  background: var(--plum);
+  border-color: var(--gold);
+  color: var(--ivory);
+}
+
+/* globals.css spaces headings widely; this design doesn't. */
+.lp h1 { letter-spacing: -0.01em; }
+.lp :is(h2, h3) { letter-spacing: -0.01em; }
+.lp h2 { font: 500 clamp(1.9rem, 4vw, 3rem)/1.15 var(--type-heading); }
+
+/* Small label above a heading. Gold is too faint for small text on espresso,
+   so those sections set --eyebrow to beige. */
+.lp-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  color: var(--eyebrow, var(--gold));
+  font: 500 0.875rem/1.6 var(--type-label);
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+}
+.lp-eyebrow::before { content: ""; width: 2rem; border-top: 1px solid var(--gold); }
+.lp-eyebrow-plain::before { content: none; }
+
+/* Hidden until a keyboard user tabs to it. */
+.lp-theme .lp-skip {
+  position: fixed;
+  z-index: 200;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-3);
+  background: var(--onyx);
+  transform: translateY(-200%);
+}
+.lp-theme .lp-skip:focus { transform: none; }
+.lp:focus { outline: none; }
+
+/* globals.css animates every link property, which keeps links in a hidden panel
+   focusable for a moment. Animate only the colors here. */
+.lp-theme a { transition-property: color, background-color, border-color, text-decoration-color; }

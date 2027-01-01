@@ -1,0 +1,55 @@
+.lp-proof {
+  --copies: 6; /* matches ProofStrip.tsx */
+  overflow: hidden;
+  background: var(--charcoal);
+  border-block: 1px solid var(--gold);
+}
+
+/* The track slides left by exactly one copy, then restarts. The next copy is then
+   where the first one began, so the restart can't be seen. */
+.lp-proof-track {
+  display: flex;
+  width: max-content;
+  animation: lp-proof-scroll 35s linear infinite;
+}
+.lp-proof:is(:hover, :focus) .lp-proof-track { animation-play-state: paused; }
+
+@keyframes lp-proof-scroll {
+  to { transform: translateX(calc(-100% / var(--copies))); }
+}
+
+.lp-proof:focus-visible { outline: var(--focus-ring); outline-offset: -4px; }
+
+.lp-proof ul {
+  display: flex;
+  flex-shrink: 0;
+  padding-block: 1.25rem;
+  list-style: none;
+}
+
+.lp-proof li {
+  position: relative;
+  padding-inline: 2.25rem;
+  color: var(--beige);
+  font: 400 0.9375rem/1.6 var(--type-label);
+  white-space: nowrap;
+}
+
+/* Diamond after every item, including the last, so copies join evenly. */
+.lp-proof li::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-proof-track { width: auto; animation: none; }
+  .lp-proof ul { flex-wrap: wrap; flex-shrink: 1; justify-content: center; width: 100%; }
+  .lp-proof ul[aria-hidden] { display: none; }
+  .lp-proof li:last-child::after { content: none; }
+}
