@@ -1,0 +1,32 @@
+.lp-final {
+  --eyebrow: var(--beige);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  min-height: min(46rem, 85svh);
+  padding: var(--space-section) 1.25rem;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Quieter than the hero, so the words lead. */
+.lp-final > img { z-index: -2; object-fit: cover; filter: saturate(0.5); }
+.lp-final::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--onyx), rgba(13, 13, 13, 0.68) 25%, rgba(13, 13, 13, 0.68) 75%, var(--onyx));
+}
+
+.lp-final .lp-eyebrow { margin-bottom: 0; font-size: clamp(0.9375rem, 1.6vw, 1.25rem); letter-spacing: 0.2em; }
+.lp .lp-final h2 { font-size: clamp(2.4rem, 6.5vw, 5rem); }
+.lp-final h2 + p { max-width: 46ch; color: var(--beige); font-size: clamp(1.1rem, 1.6vw, 1.35rem); text-wrap: balance; }
+.lp-final .lp-button { min-height: 64px; margin-top: var(--space-2); padding-inline: 2.75rem; font-size: 1.15rem; }
+
+@media (max-width: 760px) {
+  .lp-final { padding-block: var(--space-6); }
+  .lp-final .lp-button { width: 100%; }
+}

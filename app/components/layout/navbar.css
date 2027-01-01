@@ -1,22 +1,28 @@
-.navbar {
+/* Colors and fonts come from palette.css. */
+.site-header {
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+.navbar {
+  position: relative;
   min-height: 76px;
   padding-inline: clamp(1.25rem, 2.5vw, 3rem);
   display: flex;
   align-items: center;
   gap: clamp(1.5rem, 2.5vw, 3rem);
   font-family: var(--font-ui);
-  background:
-    radial-gradient(circle at top left, rgba(184, 138, 68, 0.1), transparent 28%),
-    rgba(5, 7, 9, 0.97);
-  backdrop-filter: blur(18px);
+  background: var(--onyx);
   border-bottom: 1px solid var(--border);
 }
 
+/* The crest sits left of the name. "lighten" drops its black background into the header. */
 .navbar-logo {
   flex-shrink: 0;
+  padding-left: 48px;
+  background: var(--onyx) url("/images/home/crest.webp") left center / auto 45px no-repeat;
+  background-blend-mode: lighten;
   color: var(--text-primary);
   font-family: var(--font-display);
   font-weight: 600;
@@ -104,7 +110,6 @@
   padding: 0.85rem;
   background: var(--bg-primary);
   border: 1px solid var(--border-light);
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
   box-shadow: var(--shadow-heavy);
 }
 
@@ -154,7 +159,6 @@
   align-items: center;
   min-height: 44px;
   padding: 0.7rem 0.75rem;
-  border-radius: var(--radius-sm);
   color: var(--text-secondary);
   font-size: 0.9375rem;
   line-height: 1.65;
@@ -185,7 +189,6 @@
   min-height: 44px;
   padding: 0.6rem 0.9rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-sm);
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 400;
@@ -196,7 +199,12 @@
   background: transparent;
 }
 
-.nav-auth-button,
+.nav-auth-link,
+.nav-auth-button {
+  border-color: var(--beige);
+  font-weight: 700;
+}
+
 .navbar-menu-toggle {
   border-color: var(--border-light);
 }
@@ -204,9 +212,11 @@
 .nav-button {
   border-color: var(--accent);
   background: rgba(184, 138, 68, 0.1);
+  font-weight: 700;
 }
 
 .nav-account-label,
+.nav-quick-sign-in,
 .navbar-menu-toggle {
   display: none;
 }
@@ -227,18 +237,38 @@
 .navbar :is(a, button, summary):focus-visible {
   outline: 2px solid var(--accent-light);
   outline-offset: -3px;
-  border-radius: var(--radius-sm);
 }
 
-@media (max-width: 1499px) {
+/* Smaller laptops: the full bar, with less space between items. */
+@media (min-width: 1280px) and (max-width: 1499px) {
+  .navbar {
+    gap: 1rem;
+  }
+
+  :is(.nav-menu > summary, .nav-service-link) {
+    padding-inline: 0.45rem;
+  }
+
+  .navbar-actions {
+    padding-left: 0.5rem;
+  }
+}
+
+@media (max-width: 1279px) {
   .navbar {
     justify-content: space-between;
+    gap: 0.75rem;
     min-height: 72px;
     padding-block: 0.65rem;
   }
 
   .navbar-navigation {
     flex: 0 1 auto;
+  }
+
+  .nav-quick-sign-in {
+    display: inline-flex;
+    margin-left: auto;
   }
 
   .navbar-menu-toggle {
@@ -257,7 +287,6 @@
     overscroll-behavior: contain;
     padding: 1rem;
     border: 1px solid var(--border-light);
-    border-radius: 0 0 var(--radius-md) var(--radius-md);
     background: var(--bg-primary);
     box-shadow: var(--shadow-heavy);
   }
@@ -277,7 +306,6 @@
   :is(.nav-menu > summary, .nav-service-link) {
     min-height: 52px;
     padding: 0.85rem 0.75rem;
-    border-radius: var(--radius-sm);
     font-size: 0.9375rem;
     white-space: normal;
   }
@@ -290,7 +318,6 @@
     overflow: visible;
     padding: 0.5rem;
     border: 0;
-    border-radius: 0;
     box-shadow: none;
   }
 
@@ -318,7 +345,6 @@
   .navbar {
     min-height: 68px;
     padding-inline: 1rem;
-    gap: 0.75rem;
   }
 
   .navbar-logo {
@@ -340,6 +366,54 @@
   .nav-link-group + .nav-link-group {
     border-top: 1px solid var(--border);
     padding-top: 0.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar-menu-toggle span[aria-hidden] {
+    display: none;
+  }
+
+  .nav-quick-sign-in,
+  .navbar-menu-toggle {
+    padding-inline: 0.7rem;
+  }
+}
+
+/* The smallest phones have no room for the crest beside Sign in and Menu. */
+@media (max-width: 359px) {
+  .navbar-logo {
+    padding-left: 0;
+    background: none;
+  }
+}
+
+/* Without JavaScript the menu button can't work, so show the links instead.
+   The dropdowns still open. */
+@media (scripting: none) and (max-width: 1279px) {
+  .site-header {
+    position: static;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .navbar-navigation {
+    flex-basis: 100%;
+  }
+
+  .navbar-menu-toggle,
+  .nav-quick-sign-in {
+    display: none;
+  }
+
+  .navbar-panel {
+    display: block;
+    position: static;
+    width: 100%;
+    max-height: none;
+    box-shadow: none;
   }
 }
 

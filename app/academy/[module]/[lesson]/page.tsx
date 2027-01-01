@@ -44,6 +44,7 @@ export default async function LessonPage({ params }: PageProps<"/academy/[module
             {lesson.sections.map((section, sectionIndex) => (
               <a key={section.title} href={`#lesson-section-${sectionIndex + 1}`}>{section.title}</a>
             ))}
+            <a href="#lesson-key-terms">Key terms</a>
             <a href="#lesson-takeaway">Practical takeaway</a>
           </nav>
         </div>
@@ -53,15 +54,34 @@ export default async function LessonPage({ params }: PageProps<"/academy/[module
         {lesson.sections.map((section, sectionIndex) => (
           <section id={`lesson-section-${sectionIndex + 1}`} key={section.title}>
             <h2>{section.title}</h2>
-            <p>{section.body}</p>
+            {section.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {section.code && <pre className="academy-code" tabIndex={0} aria-label="Example"><code>{section.code}</code></pre>}
             {section.tips && <ul>{section.tips.map((tip) => <li key={tip}>{tip}</li>)}</ul>}
           </section>
         ))}
+        <section id="lesson-key-terms">
+          <h2>Key terms</h2>
+          <dl className="academy-key-terms">
+            {lesson.keyTerms.map(({ term, definition }) => (
+              <div key={term}><dt>{term}</dt><dd>{definition}</dd></div>
+            ))}
+          </dl>
+        </section>
+        <section id="lesson-key-takeaways">
+          <h2>Key takeaways</h2>
+          <p>{lesson.keyTakeaways}</p>
+        </section>
         <aside className="academy-takeaway" id="lesson-takeaway">
           <p className="academy-eyebrow">Practical takeaway</p>
           <h2>Try this today</h2>
           <p>{lesson.takeaway}</p>
         </aside>
+        {lesson.sources && (
+          <section id="lesson-resources">
+            <h2>Resources for more information</h2>
+            <ul>{lesson.sources.map(({ label, url }) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul>
+          </section>
+        )}
       </article>
 
       <nav className="academy-module-outline academy-reading-shell" aria-label="Lessons in this module">

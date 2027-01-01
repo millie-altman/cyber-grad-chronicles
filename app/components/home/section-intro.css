@@ -1,0 +1,50 @@
+/* Narrow screens: the artwork sits above the text. */
+.lp-intro { position: relative; isolation: isolate; overflow: hidden; background: inherit; }
+
+.lp-intro-art {
+  position: relative;
+  z-index: -1;
+  aspect-ratio: 16 / 9;
+  max-height: 24rem;
+  width: 100%;
+  mask-image: linear-gradient(#000 60%, transparent);
+}
+.lp-intro-art img { object-fit: cover; }
+
+.lp-intro-content {
+  width: min(86%, 1120px);
+  margin-inline: auto;
+  padding-block: var(--space-4) var(--space-5);
+}
+
+@media (max-width: 760px) {
+  .lp-intro-content { width: calc(100% - 2.5rem); }
+}
+
+/* Wide screens: the artwork fills the right side and fades out behind the text. */
+@media (min-width: 1001px) {
+  .lp-intro {
+    display: grid;
+    align-items: center;
+    min-height: clamp(24rem, 36vw, 40rem);
+  }
+  .lp-intro-art {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 68%;
+    max-height: none;
+    aspect-ratio: auto;
+    mask-image: linear-gradient(90deg, transparent 12%, #000 52%), linear-gradient(#000 72%, transparent);
+    mask-composite: intersect;
+  }
+  .lp-intro-content > * { max-width: min(30rem, 42%); }
+
+  /* The same layout, mirrored. */
+  .lp-intro[data-art="left"] .lp-intro-art {
+    inset: 0 auto 0 0;
+    mask-image: linear-gradient(270deg, transparent 12%, #000 52%), linear-gradient(transparent, #000 20%, #000 80%, transparent);
+  }
+  .lp-intro[data-art="left"] .lp-intro-content { display: grid; justify-items: start; padding-block: var(--space-section); }
+  .lp-intro[data-art="left"] .lp-intro-content > * { width: 42%; margin-left: 58%; }
+  .lp-intro[data-art="left"] .lp-intro-content > .lp-button { width: auto; }
+}

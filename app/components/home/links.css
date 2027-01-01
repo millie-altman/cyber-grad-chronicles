@@ -1,0 +1,27 @@
+/* Links have no underline at rest. The underline is always there but transparent,
+   so it can fade in on hover. .lp-row marks a link that is a whole row:
+   only its .lp-row-title is styled as the link. */
+.lp-theme a:not(.lp-button, .lp-row, :where(.site-header a, .footer a)),
+.lp-theme .lp-row .lp-row-title {
+  color: var(--link);
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.3em;
+  transition: color 0.25s ease, text-decoration-color 0.25s ease;
+}
+
+.lp-theme a:not(.lp-button, .lp-row, :where(.site-header a, .footer a)):hover,
+.lp-theme .lp-row:hover .lp-row-title {
+  color: var(--link-hover);
+  text-decoration-color: var(--link-line);
+}
+
+/* globals.css already draws a gold focus ring around every link and button.
+   Gold is faint on ivory, so an espresso line inside the gold ring makes it stand out. */
+.lp-theme .lp-ivory a:focus-visible {
+  outline-width: 3px;
+  box-shadow: 0 0 0 3px var(--espresso);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-theme a, .lp-theme .lp-row .lp-row-title { transition: none; }
+}

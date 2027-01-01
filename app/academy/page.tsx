@@ -2,7 +2,7 @@ import { pageMetadata } from "@/app/pageMetadata";
 import LibrarySearch from "../components/ui/LibrarySearch";
 import Image from "next/image";
 import Link from "next/link";
-import { academyModules } from "./academyData";
+import { academyModules, lessonText } from "./academyData";
 
 export const metadata = pageMetadata({
   title: "Cybersecurity Academy for Beginners",
@@ -49,13 +49,7 @@ export default function AcademyPage() {
             description: lesson.introduction,
             category: module.title,
             meta: lesson.duration + " \u00b7 Beginner",
-            keywords: [
-              module.description,
-              lesson.takeaway,
-              ...lesson.sections.flatMap((section) => [
-                section.title, section.body, ...(section.tips ?? []),
-              ]),
-            ].join(" "),
+            keywords: `${module.description} ${lessonText(lesson)}`,
           })),
         )}
       >

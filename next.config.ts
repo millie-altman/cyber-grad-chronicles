@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./securityHeaders";
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return [{ source: "/(.*)", headers: securityHeaders }];
+  },
   async redirects() {
     return [
       { source: "/career/ai-tools", destination: "/military-spouse-hub/career/ai-tools", permanent: true },

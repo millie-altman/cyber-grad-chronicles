@@ -1,0 +1,36 @@
+/* Colors and fonts shared by the header and footer on every page and by the landing page. */
+.site-header,
+.footer,
+.lp-theme {
+  /* Color */
+  --onyx: #0D0D0D;     /* page background, Research Lab section */
+  --charcoal: #1C1C1E; /* sections, text on ivory */
+  --espresso: #3A2F2A; /* Academy and Community sections, default cards, links on ivory */
+  --plum: #6A4A52;     /* labels on ivory, hover states */
+  --slate: #6B6965;    /* borders and dividers only, never text */
+  --gold: #B08D57;     /* buttons, links, accents on dark */
+  --beige: #D8C9B7;    /* secondary text on dark */
+  --ivory: #E8E0D4;    /* main text on dark, lesson backgrounds */
+
+  /* Type */
+  --type-heading: var(--font-newsreader), Georgia, serif;
+  --type-body: var(--font-atkinson), system-ui, sans-serif;
+  --type-label: var(--font-atkinson-mono), ui-monospace, monospace;
+}
+
+/* Resets the site-wide names, so the header and footer look the same whatever page they are on. */
+.site-header,
+.footer {
+  --bg-primary: var(--onyx);
+  --border: var(--slate);
+  --border-light: var(--slate);
+  --accent: var(--gold);
+  --accent-light: var(--gold);
+  --text-primary: var(--ivory);
+  --text-secondary: var(--beige);
+  --font-display: var(--type-heading);
+  --font-ui: var(--type-body);
+  color: var(--ivory);
+  font: 400 1rem/1.7 var(--type-body);
+  letter-spacing: normal;
+}
