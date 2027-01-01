@@ -190,9 +190,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...module.lessons.map((lesson) => `${baseUrl}/academy/${module.slug}/${lesson.slug}`),
   ]).map((url) => ({ url, lastModified: "2026-12-31", changeFrequency: "monthly", priority: 0.7 }));
 
+  const journeyPages: MetadataRoute.Sitemap = ["/my-journey", "/my-journey/rewards"].map((path) => ({
+    url: `${baseUrl}${path}`, lastModified: "2026-12-31", changeFrequency: "monthly", priority: 0.6,
+  }));
+
   const pages = [
     ...mainPages,
     ...academyPages,
+    ...journeyPages,
     ...researchPages,
     ...careerPages,
     ...militarySpousePages,

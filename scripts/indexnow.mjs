@@ -6,8 +6,7 @@ const origin = `https://${host}`;
 const urls = new Set();
 for (const path of process.argv.slice(2)) {
   const url = new URL(path, origin);
-  if (!path.startsWith("/") || url.origin !== origin || /[?#\\]/.test(path) ||
-      /^\/my-journey/i.test(decodeURIComponent(url.pathname))) {
+  if (!path.startsWith("/") || url.origin !== origin || /[?#\\]/.test(path)) {
     throw new Error("Use public page paths only, such as /about.");
   }
   urls.add(url.href);

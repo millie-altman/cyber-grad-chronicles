@@ -29,8 +29,7 @@ const socialLinks = [
   { href: "https://www.tiktok.com/@cybergradchronicles", label: "TikTok" },
 ];
 
-/* The footer on every page. My Journey needs an account, so it isn't loaded ahead of time:
-   that would hit the sign-in redirect. */
+/* The footer on every page. */
 export default function Footer() {
   const portal = process.env.NEXT_PUBLIC_STRIPE_CUSTOMER_PORTAL?.trim();
   const navigationGroups = [
@@ -87,7 +86,7 @@ export default function Footer() {
               <ul>
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} prefetch={link.href === "/my-journey" ? false : undefined}>{link.label}</Link>
+                    <Link href={link.href}>{link.label}</Link>
                   </li>
                 ))}
               </ul>

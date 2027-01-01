@@ -1,6 +1,5 @@
 
 import type { Metadata } from "next";
-import { ClerkProvider } from "@clerk/nextjs";
 import { Cinzel, Inter, JetBrains_Mono, Libre_Baskerville } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -107,7 +106,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
-        <ClerkProvider>{children}</ClerkProvider>
+        {children}
         <Analytics />
       </body>
     </html>

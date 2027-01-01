@@ -17,7 +17,7 @@ A cybersecurity education, research and career platform, built and run by Millie
 
 ## Built with
 
-Next.js (App Router), React, TypeScript, Tailwind CSS and Clerk for authentication. Deployed on Vercel.
+Next.js (App Router), React, TypeScript, Tailwind CSS. Deployed on Vercel.
 
 ## Run it locally
 
@@ -26,7 +26,7 @@ npm install
 npm run dev
 ```
 
-Then open [http://localhost:3000](http://localhost:3000). Sign-in features need your own Clerk keys in `.env.local`.
+Then open [http://localhost:3000](http://localhost:3000).
 
 ## Add a Research article
 

@@ -9,7 +9,7 @@ This file provides project-wide instructions for AI coding agents (including Cod
 - Repository: `millie-altman/cyber-grad-chronicles`.
 - Production domain: `https://cybergradchronicles.com`.
 - Deployment workflow: local VS Code → GitHub → Vercel. Never commit, push, deploy, change Vercel settings, or alter production data without explicit approval.
-- **Inspect the checked-out working tree before coding.** The GitHub default branch may lag behind local changes. In particular, recent local work has involved Next.js 16.4.2 and Clerk authentication, whereas the last inspected GitHub `package.json` still showed Next.js 16.2.9 and no Clerk dependency. Do not overwrite newer local work with older remote assumptions.
+- **Inspect the checked-out working tree before coding.** The GitHub default branch may lag behind local changes. Do not overwrite newer local work with older remote assumptions.
 - Read the relevant files, their imports, and nearby styling before editing. Prefer minimal, reversible diffs over complete rewrites.
 - Do not treat roadmap links, placeholder pages, or navigation entries as evidence that a feature is functional.
 
@@ -57,13 +57,12 @@ The roadmap includes a founder-focused AI **Digital Twin**, career resource pack
 9. Avoid silently modifying unrelated files, dependency versions, lockfiles, or global styles.
 
 ## Authentication, privacy, and security
-Clerk integration is **in progress locally**; verify the actual installed `@clerk/nextjs` version and implementation before touching it. A prior local runtime error showed that `<SignedOut>` was unsupported by the installed Clerk Core 3 API. Never assume examples for older Clerk versions will work.
+The site has **no login**. Clerk was removed on 2026-12-31 because no feature saved user data yet. `/my-journey` and its downloads are public. Do not add a login provider without the founder's approval.
 
-- Confirm `ClerkProvider`, middleware/proxy, routes, and components against the installed package and current official documentation.
-- Treat `proxy.ts` (Next.js 16) and auth UI as separate concerns; rendering a login button does **not** secure a route.
+- If login returns, check the provider against its current official documentation, and treat `proxy.ts` and auth UI as separate concerns; rendering a login button does **not** secure a route.
 - Keep public educational/research content publicly accessible unless explicitly instructed otherwise.
 - For private user progress, rewards, profiles, uploads, or subscriptions, enforce authentication **and authorization on the server**. Scope every query and mutation to the authenticated user; never trust a client-supplied user ID.
-- Never commit `.env.local`, API keys, Clerk secret keys, tokens, private data, or credentials. Only browser-safe `NEXT_PUBLIC_` values may reach the client, and only when appropriate.
+- Never commit `.env.local`, API keys, tokens, private data, or credentials. Only browser-safe `NEXT_PUBLIC_` values may reach the client, and only when appropriate.
 - Validate and constrain inputs, file uploads, and external URLs. Use least privilege, avoid exposing personally identifiable information, and do not log secrets.
 - If introducing AI features, defend against prompt injection, unsafe tool execution, data leakage, excessive agency, and untrusted retrieved content. Do not give an AI assistant privileged actions by default.
 - If introducing payment/membership features, design server-side entitlement checks and verified webhooks; do not equate UI visibility with access control.

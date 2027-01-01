@@ -165,8 +165,7 @@
   overflow-wrap: anywhere;
 }
 
-.navbar-actions,
-.navbar-auth {
+.navbar-actions {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -178,8 +177,6 @@
   border-left: 1px solid var(--border);
 }
 
-.nav-auth-link,
-.nav-auth-button,
 .nav-journey-link,
 .nav-button,
 .navbar-menu-toggle {
@@ -199,12 +196,6 @@
   background: transparent;
 }
 
-.nav-auth-link,
-.nav-auth-button {
-  border-color: var(--beige);
-  font-weight: 700;
-}
-
 .navbar-menu-toggle {
   border-color: var(--border-light);
 }
@@ -216,7 +207,6 @@
 }
 
 .nav-account-label,
-.nav-quick-sign-in,
 .navbar-menu-toggle {
   display: none;
 }
@@ -264,11 +254,6 @@
 
   .navbar-navigation {
     flex: 0 1 auto;
-  }
-
-  .nav-quick-sign-in {
-    display: inline-flex;
-    margin-left: auto;
   }
 
   .navbar-menu-toggle {
@@ -335,10 +320,6 @@
     color: var(--text-secondary);
     font-size: 0.9375rem;
   }
-
-  .navbar-auth {
-    gap: 0.75rem;
-  }
 }
 
 @media (max-width: 560px) {
@@ -374,13 +355,12 @@
     display: none;
   }
 
-  .nav-quick-sign-in,
   .navbar-menu-toggle {
     padding-inline: 0.7rem;
   }
 }
 
-/* The smallest phones have no room for the crest beside Sign in and Menu. */
+/* The smallest phones have no room for the crest beside Menu. */
 @media (max-width: 359px) {
   .navbar-logo {
     padding-left: 0;
@@ -403,8 +383,7 @@
     flex-basis: 100%;
   }
 
-  .navbar-menu-toggle,
-  .nav-quick-sign-in {
+  .navbar-menu-toggle {
     display: none;
   }
 

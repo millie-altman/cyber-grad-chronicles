@@ -76,18 +76,18 @@ export const caseStudies: CaseStudy[] = [
     built: [
       "Next.js App Router site deployed through Vercel",
       "Markdown research library where one file creates the shelf book, catalog entry, search text and sitemap entry",
-      "Clerk-protected member area and Stripe-ready service checkout",
+      "Stripe-ready service checkout",
       "SEO metadata, Open Graph cards and structured data",
     ],
     security: [
       "Markdown is sanitized with an allowlist; only http, https and mailto links are allowed",
       "Draft flags keep unfinished work off the site",
-      "Account pages protected by Clerk route protection",
+      "Form submissions are size-limited, rate-limited and refused from other websites",
       "Article metadata validation that fails loudly",
     ],
     evidence:
       "On December 14, 2026: ESLint with 0 errors, TypeScript passing, and 0 production dependency vulnerabilities from npm audit.",
-    stack: "Next.js, React, TypeScript, Clerk, Vercel",
+    stack: "Next.js, React, TypeScript, Vercel",
     journal: "/research/cyber-grad-chronicles-engineering-journal",
     github: "https://github.com/millie-altman/cyber-grad-chronicles",
   },

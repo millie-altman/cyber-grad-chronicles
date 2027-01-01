@@ -8,7 +8,7 @@ import "../home.css";
 export const metadata = pageMetadata({
   title: "My Journey Dashboard",
   description:
-    "Signed-in learners can see where personal progress will appear, find career resources, and learn where to look for rewards and achievement information.",
+    "Find career resources, free resume templates, AI career prompts, and portfolio walkthroughs in one place. No account needed.",
 });
 
 export default function MyJourneyPage() {
@@ -29,10 +29,10 @@ export default function MyJourneyPage() {
             <div className="cg-module-heading">
               <div>
                 <p className="cg-eyebrow">Progress tracking</p>
-                <h2 id="module-heading">Your personal progress will appear here.</h2>
+                <h2 id="module-heading">Saved progress is still being built.</h2>
               </div>
             </div>
-            <p className="cg-module-note">Connect an account to save lessons, milestones, and achievements to your journey.</p>
+            <p className="cg-module-note">For now, everything here is open to everyone. You don&apos;t need an account, and this page doesn&apos;t save your progress yet.</p>
           </section>
 
           <div className="cg-command-actions">
@@ -45,8 +45,8 @@ export default function MyJourneyPage() {
             <Link href="/my-journey/rewards" className="cg-command-card">
               <Gift size={23} strokeWidth={1.7} aria-hidden="true" />
               <h2>Rewards</h2>
-              <p>Discover what you&apos;ve unlocked</p>
-              <span>View achievements →</span>
+              <p>Free resume templates, AI prompts and project walkthroughs</p>
+              <span>Open rewards →</span>
             </Link>
           </div>
         </section>

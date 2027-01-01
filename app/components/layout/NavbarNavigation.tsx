@@ -109,7 +109,7 @@ export default function NavbarNavigation({ children }: { children: ReactNode }) 
           ))}
         </div>
         <div className="navbar-actions">
-          <p className="nav-account-label">Your account &amp; contact</p>
+          <p className="nav-account-label">Your journey &amp; contact</p>
           {children}
         </div>
       </div>
