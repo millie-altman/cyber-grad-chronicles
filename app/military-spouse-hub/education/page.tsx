@@ -49,7 +49,7 @@ const educationSections = [
       ["TryHackMe", "Beginner-friendly cybersecurity labs, rooms, and guided learning paths.", "https://tryhackme.com/"],
       ["Hack The Box", "Hands-on labs, CTFs, academy modules, and practical security training.", "https://www.hackthebox.com/"],
       ["Microsoft Learn", "Free Microsoft training for Azure, security, AI, and cloud fundamentals.", "https://academy.microsoft.com/"],
-      ["Cisco Skills for All", "Free networking, cybersecurity, and tech career training from Cisco.", "https://skillsforall.com/"],
+      ["Cisco Networking Academy", "Networking, cybersecurity, and tech career training from Cisco, including free courses.", "https://www.netacad.com/"],
       ["Cybrary", "Cybersecurity courses, certification prep, and role-based learning paths.", "https://www.cybrary.it/"],
       ["Google Cybersecurity Certificate", "Beginner-friendly cybersecurity certificate hosted through Coursera.", "https://www.coursera.org/professional-certificates/google-cybersecurity"],
     ],

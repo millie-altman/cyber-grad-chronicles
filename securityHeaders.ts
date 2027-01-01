@@ -49,6 +49,8 @@ export const securityHeaders = [
   // Report-only: browsers log problems but block nothing. Once sign-in has been tested on a
   // preview, rename this to "Content-Security-Policy" to enforce it.
   { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
+  // Enforced now: these rules don't affect sign-in. Merge them when the full policy is enforced.
+  { key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'; frame-ancestors 'none'" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },

@@ -34,7 +34,7 @@ export const certifications: AcademyModule = {
           tips: [
             "Check real postings for the role you want before you choose.",
             "Add up the full cost: exam, materials, a possible retake, and renewal.",
-            "Look for funding. Military spouses may qualify for programs such as MyCAA.",
+            "Look for funding. Military spouses may qualify for programs such as the SpouseWorks Scholarship (formerly MyCAA).",
             "Describe your credentials exactly as they are.",
           ],
         },

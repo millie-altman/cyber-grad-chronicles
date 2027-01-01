@@ -22,7 +22,7 @@ Living like that builds resilience, flexibility and adaptability to change. Thos
     title: "Paying for it",
     body: `You may not have to pay full price to get started. Check these before spending your own money:
 
-- **SpouseWorks Scholarship (formerly MyCAA).** Spouses of service members in pay grades E-1 through E-9, W-1 through W-3 and O-1 through O-3 who have completed high school are eligible while their military sponsor is on Title 10 orders, including spouses of National Guard and reserve members in those pay grades. The total benefit is $4,000, capped at $2,000 per fiscal year, and it's a one-time benefit. It can help pay for portable career certifications, including many in IT and cybersecurity. [Official SpouseWorks Scholarship page](https://www.militaryonesource.mil/mycaa)
+- **SpouseWorks Scholarship (formerly MyCAA).** Since July 27, 2026, this is open to spouses of service members across all ranks and pay grades. You need to have completed high school, and your military sponsor needs to be on qualifying Title 10 orders, which can include National Guard and reserve members. The total benefit is $4,000, capped at $2,000 per fiscal year, and it's a one-time benefit. It can help pay for portable career certifications, including many in IT and cybersecurity. [Official SpouseWorks Scholarship page](https://www.militaryonesource.mil/mycaa)
 - **Free Udemy through SpouseWorks.** Military spouses can get free access to more than 5,000 Udemy courses, along with ongoing support from a career coach. [Military OneSource: Udemy](https://www.militaryonesource.mil/benefits/udemy-online-courses/)
 - **Free career coaching.** SpouseWorks (formerly SECO) offers free coaching to eligible military spouses, and you work with the same coach over time. [Spouse Career Coaching](https://www.militaryonesource.mil/military-life-resources/careers/spouse-career/)
 - **Your local or base library.** Many libraries offer free access to course platforms.
@@ -45,7 +45,7 @@ See recommended certifications by career path in [Certifications for Military Sp
     title: "Your first projects and a portable home lab",
     body: `Certifications open doors. Projects show what you can actually do. Start small: analyze a phishing email, write a script that checks IP addresses, or write a short threat report. Document what you did and what you learned, then publish it on GitHub or a blog.
 
-A home lab doesn't need a closet full of hardware. A laptop, free virtual machines and cloud free tiers can all move with you on a PCS. To see what this can look like, browse the [projects in the Research Lab](/research#labs-and-projects), which all started as small experiments.`,
+A home lab doesn't need a closet full of hardware. A laptop, free virtual machines and cloud free tiers can all move with you on a PCS. To see what this can look like, browse the [projects in the Research Lab](/research#research-library), which all started as small experiments.`,
   },
   {
     id: "finding-the-job",

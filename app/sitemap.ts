@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { academyModules } from "./academy/academyData";
 import { getResearchArticles } from "./research/articleData";
 
 // Older articles use English display dates. Keep month-only dates at their original precision.
@@ -28,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/academy`,
-      lastModified: "2026-09-28",
+      lastModified: "2026-12-31",
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -184,8 +185,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
+  const academyPages: MetadataRoute.Sitemap = academyModules.flatMap((module) => [
+    `${baseUrl}/academy/${module.slug}`,
+    ...module.lessons.map((lesson) => `${baseUrl}/academy/${module.slug}/${lesson.slug}`),
+  ]).map((url) => ({ url, lastModified: "2026-12-31", changeFrequency: "monthly", priority: 0.7 }));
+
   const pages = [
     ...mainPages,
+    ...academyPages,
     ...researchPages,
     ...careerPages,
     ...militarySpousePages,
